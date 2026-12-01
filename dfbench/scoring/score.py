@@ -22,7 +22,7 @@ numbers. The model is the first chain of its file, restricted to the residues of
 reference has; the order of the residues in the file and the names the file gives them play no part. Nothing else of the
 file is read: other chains, and residues with an insertion code (pdbio.read_pdb, model=True).
 
-  TM-score, GDT_TS, GDT_HA   the official TMscore program (Zhang and Skolnick; dfbench/scoring/tmscore/TMscore.cpp, built by
+  TM-score, GDT_TS, GDT_HA   the official TMscore program (Zhang and Skolnick; third_party/third_party/tmscore/TMscore.cpp, built by
                              dfbench/scoring/build.sh), CA atoms, normalised by the number of residues of the reference.
                              GDT_TS = mean share of CA atoms within 1, 2, 4, 8 A; GDT_HA: 0.5, 1, 2, 4 A; both 0-100.
   lDDT, lDDT_CA              all-atom and CA-only lDDT (Mariani et al. 2013): radius 15 A on the reference, thresholds
@@ -256,7 +256,7 @@ def _atof(text):
 
 def read_by_tmscore(path):
     """The places of the atoms the TM-score program takes from a file that write_pdb() wrote, as the program reads them
-    (get_PDB_lines() and read_PDB() of tmscore/TMscore.cpp): of the first chain, up to a line TER or END, the lines ATOM of
+    (get_PDB_lines() and read_PDB() of third_party/tmscore/TMscore.cpp): of the first chain, up to a line TER or END, the lines ATOM of
     54 bytes or more whose atom name is " CA " (" C3'" in a residue whose name it takes for a nucleotide); each coordinate
     is the number that its eight bytes begin with. Where a coordinate is printed wider than eight columns (%8.3f of a number
     of 10,000 or more, or of -1,000 or less) these are not the numbers the atoms have: 1e30 is read as 10,000,000, and the

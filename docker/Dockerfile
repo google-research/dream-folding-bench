@@ -227,7 +227,7 @@ CMD []
 #      program of Zhang and Skolnick, from the source in the repository (flags as dfbench/scoring/build.sh)
 FROM ${BASE} AS tmscore
 RUN apt-get update && apt-get install -y --no-install-recommends g++ && rm -rf /var/lib/apt/lists/*
-COPY dfbench/scoring/tmscore/TMscore.cpp /build/TMscore.cpp
+COPY third_party/tmscore/TMscore.cpp /build/TMscore.cpp
 RUN g++ -static -O3 -ffast-math -o /build/TMscore /build/TMscore.cpp -lm
 
 # ---- the repository as the benchmark's image holds it: without runs, without the reference structures (examiner-side files:

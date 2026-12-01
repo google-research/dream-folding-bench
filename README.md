@@ -308,6 +308,6 @@ measured together: the same model in another program is another entry.
 ## License
 
 This project is licensed under the Apache License, Version 2.0; see [LICENSE](LICENSE).
-Third-party components retain their original licenses (`vendor/3dmol/` and `dfbench/scoring/tmscore/TMscore.cpp`).
+Third-party components retain their original licenses (`vendor/3dmol/` and `third_party/tmscore/TMscore.cpp`).
 
 Eligibility for the [Google Open Source Software Vulnerability Rewards Program](https://bughunters.google.com/open-source-security) is determined by the [Google Open Source Software Vulnerability Reward Program Rules](https://bughunters.google.com/about/rules/open-source/google-open-source-software-vulnerability-reward-program-rules).

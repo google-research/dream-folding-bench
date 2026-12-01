@@ -193,7 +193,7 @@ def listed(script):
 
 def test_the_build_context_holds_no_run_no_reference_and_no_machine_settings():
     files = listed(os.path.join(HERE, "build.sh"))
-    for must in ("./dfb", "./docker/Dockerfile", "./docker/machine.docker.json", "./docker/requirements-session.txt", "./dfbench/scoring/tmscore/TMscore.cpp", "./datasets/casp16/set.json"):
+    for must in ("./dfb", "./docker/Dockerfile", "./docker/machine.docker.json", "./docker/requirements-session.txt", "./third_party/tmscore/TMscore.cpp", "./datasets/casp16/set.json"):
         assert must in files, must
     bad = [f for f in files if re.search(r"/references/.|^\./runs/|^\./replays/|^\./nodes\.toml$|^\./data(/|$)|/exclude_proposed\.txt$|^\./machine\.json$|^\./\.git/|__pycache__|\.pyc$"
                                          r"|/scoring/bin/|\.pytest_cache", f)]
@@ -531,7 +531,7 @@ def test_the_check_of_a_session_image_finds_what_must_not_be_in_it():
     assert not judged(without=["/opt/dfb/tools/init.py"])["tools"][0]
     assert not judged(more_files={"/opt/dfb/tools/more.py": "1" * 64})["tools"][0]
     # by content, under any name: the benchmark's code, the target set, an agent description, the scorer's source, the image's own machine file
-    for path in (("dfbench", "run.py"), ("datasets", "casp16", "set.json"), ("agents", "claude-code", "agent.json"), ("dfbench", "scoring", "tmscore", "TMscore.cpp"),
+    for path in (("dfbench", "run.py"), ("datasets", "casp16", "set.json"), ("agents", "claude-code", "agent.json"), ("third_party", "tmscore", "TMscore.cpp"),
                  ("docker", "machine.docker.json"), ("dfbench", "sandbox", "gateway_vertex.py")):
         said = judged(more_files={"/usr/lib/made-up/innocent.txt": sha(*path)})
         assert not said["examiner"][0] and "/".join(path) in said["examiner"][1] and said["tools"][0], (path, said)

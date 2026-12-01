@@ -17,5 +17,5 @@ set -e
 cd "$(dirname "$0")"
 mkdir -p bin
 command -v g++ >/dev/null || { echo "a C++ compiler (g++) is needed to build TMscore"; exit 1; }
-g++ -static -O3 -ffast-math -o bin/TMscore tmscore/TMscore.cpp -lm 2>/dev/null || g++ -O3 -ffast-math -o bin/TMscore tmscore/TMscore.cpp -lm
+g++ -static -O3 -ffast-math -o bin/TMscore ../../third_party/tmscore/TMscore.cpp -lm 2>/dev/null || g++ -O3 -ffast-math -o bin/TMscore ../../third_party/tmscore/TMscore.cpp -lm
 echo "built $(pwd)/bin/TMscore"

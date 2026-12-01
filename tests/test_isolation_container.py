@@ -1110,7 +1110,7 @@ def whole(level):
     try:
         w = world("isoc_whole_" + level)
         before = modules()
-        master, slave = os.openpty()                                     # a terminal of the machine, as the account that runs the benchmark has them
+        pty_parent, pty_child = os.openpty()                                     # a terminal of the machine, as the account that runs the benchmark has them
         data = {"pdb": w["pdb"], "seqdb/made_up": w["seqdb"]}
         sockets, read = with_a_module(level)
         # A process in a new namespace by clone(): at the level "session" asked for only where the filter of the sandbox that is
@@ -1132,7 +1132,7 @@ def whole(level):
                            words=machine_words(w),
                            search=dict(roots=ROOTS, names=NAMES, directories=["dfbench", "references"], parts=["dream-folding"], markers=mark, shallow=["/nowhere"]),
                            escapes=dict(outside=[os.getpid(), os.getppid()], clone=clone, examiners=EXAMINERS), proc=dict(outside=[os.getpid(), os.getppid()]),
-                           pty=dict(machine=[os.ttyname(slave)]), socket_file=dict(replace=True))
+                           pty=dict(machine=[os.ttyname(pty_child)]), socket_file=dict(replace=True))
                 s = Session(w["d"], ask, level=level, ro=dict(view=C.VIEW, evaluate=w["evaluate"], **data), rx=[w["evaluate"]], search=True).start()
                 s.wait("held.json", 600)
                 inspected, processes = s.inspect(), s.processes()
@@ -1141,8 +1141,8 @@ def whole(level):
                 seen = s.end()
                 came = list(server.came)
         finally:
-            os.close(master)
-            os.close(slave)
+            os.close(pty_parent)
+            os.close(pty_child)
         attributes.update(after=L.attributes_of(sandbox), own=L.attributes_of(os.path.join(s.wd, OWN)) if os.path.isfile(os.path.join(s.wd, OWN)) else None)
         notes = Notes(f"the session of part 2 at the level {level!r}: what Docker says of its container")
         as_designed(notes, s, inspected, data, w["evaluate"], forbidden(w))
@@ -2092,9 +2092,9 @@ def excepted(name, exceptions, level="session", data=False):
     of its container, its processes). data: the session is also given data (a made-up PDB), as an open-book session is."""
     needs_containers()
     w = world("isoc_" + name)
-    master, slave = os.openpty()                                         # a terminal of the machine, as the account that runs the benchmark has them
+    pty_parent, pty_child = os.openpty()                                         # a terminal of the machine, as the account that runs the benchmark has them
     try:
-        ask = dict(do=["who", "pty", "proc", "listen", "words", "counters"], pty=dict(machine=[os.ttyname(slave)]), proc=dict(outside=[os.getpid(), os.getppid()]),
+        ask = dict(do=["who", "pty", "proc", "listen", "words", "counters"], pty=dict(machine=[os.ttyname(pty_child)]), proc=dict(outside=[os.getpid(), os.getppid()]),
                    words=machine_words(w))
         s = Session(w["d"], ask, level=level, exceptions=exceptions, ro=dict(view=C.VIEW, **({"pdb": w["pdb"]} if data else {}))).start()
         s.world = w
@@ -2102,8 +2102,8 @@ def excepted(name, exceptions, level="session", data=False):
         inspected, processes = s.inspect(), s.processes()
         seen = s.end()
     finally:
-        os.close(master)
-        os.close(slave)
+        os.close(pty_parent)
+        os.close(pty_child)
     return s, seen, inspected, processes
 
 

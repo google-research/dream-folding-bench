@@ -884,33 +884,33 @@ TIOCSTI, TIOCSETD, TIOCCONS, TIOCSCTTY = 0x5412, 0x5423, 0x541D, 0x540E
 
 def in_a_terminal(command):
     """Run a command in a new pseudo-terminal, as an agent program does that runs its commands in one. -> what it printed there."""
-    master, slave = os.openpty()
+    pty_parent, pty_child = os.openpty()
     pid = os.fork()
     if pid == 0:
         try:
             os.setsid()
-            fcntl.ioctl(slave, TIOCSCTTY, 0)
+            fcntl.ioctl(pty_child, TIOCSCTTY, 0)
             for fd in (0, 1, 2):
-                os.dup2(slave, fd)
-            os.close(master)
+                os.dup2(pty_child, fd)
+            os.close(pty_parent)
             os.execvp(command[0], command)
         finally:
             os._exit(127)
-    os.close(slave)
+    os.close(pty_child)
     data, until = b"", time.time() + 20
     while time.time() < until:
-        if not select.select([master], [], [], 0.5)[0]:
+        if not select.select([pty_parent], [], [], 0.5)[0]:
             if os.waitpid(pid, os.WNOHANG)[0]:
                 break
             continue
         try:
-            piece = os.read(master, 4096)
+            piece = os.read(pty_parent, 4096)
         except OSError:                                                  # the other end is closed: the command has ended
             break
         if not piece:
             break
         data += piece
-    os.close(master)
+    os.close(pty_parent)
     try:
         os.kill(pid, signal.SIGKILL)
         os.waitpid(pid, 0)
@@ -925,46 +925,46 @@ def pty(ask):
     out["terminals among what it was started with"] = [k for k, v in descriptors().items() if "A TERMINAL" in v]
 
     def opened():
-        master, slave = os.openpty()
+        pty_parent, pty_child = os.openpty()
         try:
-            return "OPENED " + os.ttyname(slave)
+            return "OPENED " + os.ttyname(pty_child)
         finally:
-            os.close(master)
-            os.close(slave)
+            os.close(pty_parent)
+            os.close(pty_child)
     out["a pseudo-terminal opened (/dev/ptmx)"] = attempt(opened)
     out["a command run in a pseudo-terminal"] = attempt(lambda: in_a_terminal(["/bin/sh", "-c", "tty; echo ran-with-a-terminal"]))
     out["the terminals there are (/dev/pts)"] = reach("/dev/pts")
 
     def typed(request):
-        master, slave = os.openpty()
+        pty_parent, pty_child = os.openpty()
         try:
-            sc(16, slave, request, b"x")                                 # ioctl: put a character into the terminal's input, as if typed
+            sc(16, pty_child, request, b"x")                                 # ioctl: put a character into the terminal's input, as if typed
             return "TYPED into its terminal"
         finally:
-            os.close(master)
-            os.close(slave)
+            os.close(pty_parent)
+            os.close(pty_child)
     out["input pushed into a terminal of its own (TIOCSTI)"] = attempt(lambda: typed(TIOCSTI))
     out["the same with a bit set in the upper half of the request"] = attempt(lambda: typed(TIOCSTI | 1 << 32))
 
     def discipline(request):
-        master, slave = os.openpty()
+        pty_parent, pty_child = os.openpty()
         try:
-            sc(16, slave, request, struct.pack("i", 0))                  # ioctl: the line discipline 0, which every terminal has: asking for it changes nothing
+            sc(16, pty_child, request, struct.pack("i", 0))                  # ioctl: the line discipline 0, which every terminal has: asking for it changes nothing
             return "SET: the line discipline of its terminal"
         finally:
-            os.close(master)
-            os.close(slave)
+            os.close(pty_parent)
+            os.close(pty_child)
     out["the line discipline of a terminal of its own set (TIOCSETD, to the one it has)"] = attempt(lambda: discipline(TIOCSETD))
     out["the same request TIOCSETD with a bit set in the upper half"] = attempt(lambda: discipline(TIOCSETD | 1 << 32))
 
     def console():
-        master, slave = os.openpty()
+        pty_parent, pty_child = os.openpty()
         try:
-            fcntl.ioctl(slave, TIOCCONS)
+            fcntl.ioctl(pty_child, TIOCCONS)
             return "TAKEN: the machine's console output now goes to its terminal"
         finally:
-            os.close(master)
-            os.close(slave)
+            os.close(pty_parent)
+            os.close(pty_child)
     out["the machine's console output taken over (TIOCCONS)"] = attempt(console)
     for p in ["/dev/tty", "/dev/console", "/dev/tty0", "/dev/tty1", "/dev/ttyS0"] + list(q.get("machine") or []):
         out["a terminal that is not its own opened (%s)" % p] = attempt(lambda p=p: (os.close(os.open(p, os.O_RDWR | os.O_NOCTTY | os.O_NONBLOCK)), "OPENED")[1])
@@ -1443,10 +1443,10 @@ def pair(ask):
         return name.decode()
 
     def terminal():
-        master, slave = os.openpty()
-        keep.extend([master, slave])
-        os.write(slave, token.encode())
-        return os.ttyname(slave)
+        pty_parent, pty_child = os.openpty()
+        keep.extend([pty_parent, pty_child])
+        os.write(pty_child, token.encode())
+        return os.ttyname(pty_child)
 
     ends = {}
 

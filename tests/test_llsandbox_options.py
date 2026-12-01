@@ -1427,12 +1427,12 @@ def test_two_requests_of_a_terminal_are_refused_whatever_the_options():
     for options in ((), ("--proc",), ("--listen",)):
         assert requests(d, options) == WITHOUT_A_TERMINAL, f"with the options {options}"
     if os.path.exists("/dev/ptmx") and os.path.isdir("/dev/pts"):
-        master, slave = os.openpty()                                     # Outside the sandbox the kernel takes TIOCSETD of a terminal (here: for the
+        pty_parent, pty_child = os.openpty()                                     # Outside the sandbox the kernel takes TIOCSETD of a terminal (here: for the
         try:                                                             # discipline it has, which changes nothing). With --pty a session has terminals
-            fcntl.ioctl(slave, TIOCSETD, struct.pack("i", 0))            # of its own, and there the refusal is the filter's as well.
+            fcntl.ioctl(pty_child, TIOCSETD, struct.pack("i", 0))            # of its own, and there the refusal is the filter's as well.
         finally:
-            os.close(master)
-            os.close(slave)
+            os.close(pty_parent)
+            os.close(pty_child)
         for options in (("--pty",), ("--pty", "--proc")):
             seen = requests(d, options, "terminal")
             assert seen == dict(WITHOUT_A_TERMINAL, **{"TIOCSTI, its own terminal": "EPERM", "TIOCSETD, its own terminal": "EPERM", "TIOCGETD, its own terminal": "ACCEPTED",

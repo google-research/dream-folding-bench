@@ -55,7 +55,7 @@ These public archives hold the very files of the published results: all thirteen
 
 | | version |
 |---|---|
-| TM-score program (GDT_TS, GDT_HA, TM-score) | Zhang and Skolnick, the C++ version of 2019; source in `dfbench/scoring/tmscore/TMscore.cpp`, built with `g++ -static -O3 -ffast-math` (g++ 13.3.0 of Ubuntu 24.04). The program in the image is, bit for bit, the one that scored the published results (SHA-256 `71bc1528d78ca48bbaba795c5516b591a6ecb316065dee4dfc4d414c17af34d8`) |
+| TM-score program (GDT_TS, GDT_HA, TM-score) | Zhang and Skolnick, the C++ version of 2019; source in `third_party/tmscore/TMscore.cpp`, built with `g++ -static -O3 -ffast-math` (g++ 13.3.0 of Ubuntu 24.04). The program in the image is, bit for bit, the one that scored the published results (SHA-256 `71bc1528d78ca48bbaba795c5516b591a6ecb316065dee4dfc4d414c17af34d8`) |
 | lDDT, lDDT of CA atoms | this repository's implementation (`dfbench/scoring/score.py`), after Mariani et al. 2013: distances alone, with no check of stereochemistry (`docs/rules.md`, "Scoring") |
 
 ## Evaluators a session may call (`--evaluator`)

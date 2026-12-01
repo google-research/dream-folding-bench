@@ -51,7 +51,7 @@ EXAMPLES = re.compile(r"/(?:home|Users)/(?:alice|bob|you|examiner|jdoe|someone|n
                       r"|(?:@(?:[A-Za-z0-9-]+\.)*example\.(?:com|org|net)|@uni-example\.de|@users\.noreply\.github\.com)(?![A-Za-z0-9.-])|^git@github\.com$|^noreply@anthropic\.com$"
                       r"|^projects/(?:p|PROJECT|NAME|test-project|another-project|made-up|the-(?:[a-z]+-)*project(?:-[a-z]+)*|acme-42|<[a-z]+>|-+)$|\.c\.acme-42\.internal$"
                       r"|^NAME\.internal$|^metadata\.google\.internal$")
-VENDORED = ("dfbench/scoring/tmscore/", "vendor/")                       # other people's code, with their own notices and addresses
+VENDORED = ("third_party/", "vendor/")                       # other people's code, with their own notices and addresses
 
 
 def made_up(hit):

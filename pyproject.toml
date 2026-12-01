@@ -28,7 +28,7 @@ version = {attr = "dfbench.__version__"}
 include = ["dfbench*"]
 
 [tool.setuptools.package-data]
-dfbench = ["**/*.json", "**/*.md", "**/*.sh", "**/*.toml", "**/*.txt", "**/*.html", "**/*.css", "**/*.js", "session_tools/*", "viewer/*", "scoring/tmscore/*", "scoring/bin/*"]
+dfbench = ["**/*.json", "**/*.md", "**/*.sh", "**/*.toml", "**/*.txt", "**/*.html", "**/*.css", "**/*.js", "session_tools/*", "viewer/*", "scoring/bin/*"]
 
 # python -m pytest                  (tests/README.md; the tests of the data scripts and of the image's files lie beside them)
 [tool.pytest.ini_options]

@@ -40,7 +40,7 @@ checksum; nothing is taken from the machine that builds:
 | further agent programs, only with `--agents` (below) | what the install step of each description names | the step: a version and a checksum |
 | the tools of a session's container: the sandbox program, the container's first process and its relay, `time_left`, the viewer | copied from `dfbench/sandbox/`, `dfbench/session_tools/`, `dfbench/viewer/` | the files are in the repository |
 | the agent descriptions | copied from `agents/` | the files are in the repository |
-| the TMscore program (the benchmark's image only) | built from `dfbench/scoring/tmscore/TMscore.cpp` | the source is in the repository |
+| the TMscore program (the benchmark's image only) | built from `third_party/tmscore/TMscore.cpp` | the source is in the repository |
 | the docker client 29.1.3 (the benchmark's image only) | download.docker.com, the static build | version, SHA-256 of the archive |
 
 Each is a build argument with the published version as its default (`docker/Dockerfile` names them all). Any option of
