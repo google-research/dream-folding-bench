@@ -1,0 +1,1 @@
+- No database is available: no Protein Data Bank, no sequence database, no search program. What you know about proteins, and what you can compute, is what there is.

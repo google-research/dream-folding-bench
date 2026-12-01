@@ -1,0 +1,9 @@
+{
+ "about": "Not an agent: a probe. It runs the Python code it is given as its task text, in exactly the sandbox of a session, to see what a session can reach (tests/test_isolation.py) and what it is given (tests/test_session.py, tests/test_evaluators.py). Its network path is a proxy that serves one host which does not exist, so that the test of the network has a port to try.",
+ "program": "/usr/bin/python3",
+ "argv": ["{PROGRAM}", "-c", "{PROMPT}"],
+ "endpoints": {"proxy": {"allow": ["example.invalid"]}},
+ "pass_env": ["PROBE_PATHS"],
+ "stream": "text",
+ "images": "no"
+}

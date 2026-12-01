@@ -1,0 +1,25 @@
+{
+ "v0": [
+  "T1201",
+  "T1279",
+  "T1276",
+  "T1231",
+  "T1274",
+  "T1271s2",
+  "T1272s2",
+  "T1212",
+  "T1271s8",
+  "T1208s1",
+  "T1239v1",
+  "T1228v1",
+  "T1272s6",
+  "T1244s1",
+  "T1246",
+  "T1230s1",
+  "T1292",
+  "T1294v1",
+  "T1280",
+  "T1271s7"
+ ],
+ "_about": "v0: 20 targets spread over difficulty (7 / 7 / 6 with a reference score below 40, 40-70, above 70 GDT_TS in the preliminary run without a white paper), chain length at most 900; chosen by position in the sorted list, not by hand."
+}

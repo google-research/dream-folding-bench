@@ -1,0 +1,8 @@
+{
+ "about": "No model at all: writes the chain as one straight strand. A floor for the scores, and a way to try the whole pipeline (sandbox, trace, scoring) in seconds without a model or a key.",
+ "program": "{AGENT_DIR}/extended.py",
+ "argv": ["{PROGRAM}", "{PROMPT}"],
+ "endpoints": {"none": {}},
+ "stream": "text",
+ "images": "no"
+}

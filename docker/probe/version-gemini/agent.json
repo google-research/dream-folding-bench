@@ -1,0 +1,9 @@
+{
+ "about": "Probe of an image (docker/check_image.sh): the Gemini CLI starts inside a session's sandbox and prints its version. No model is called.",
+ "program": "gemini",
+ "argv": ["{PROGRAM}", "--version"],
+ "env": {"GEMINI_CLI_HOME": "{PRIVATE}/home", "GEMINI_TELEMETRY_ENABLED": "false"},
+ "endpoints": {"none": {}},
+ "stream": "text",
+ "images": "no"
+}

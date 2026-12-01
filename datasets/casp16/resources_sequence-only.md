@@ -1,0 +1,2 @@
+- No structure database is available: there is no Protein Data Bank in this session, and `pdb/` is empty.
+- `seqdb/` holds the sequence databases UniRef30, BFD and MGnify. The search programs hhblits, hhsearch and mmseqs are installed, and HMMER as the Python package pyhmmer.

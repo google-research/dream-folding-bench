@@ -1,0 +1,97 @@
+# A nodes file: the machines `dfb fleet` sends runs to, how each is reached, and the limits that hold over all of them.
+#
+#     ./dfb fleet setup --nodes configs/nodes.example.toml                            bring this checkout to the native nodes
+#     ./dfb fleet check --nodes configs/nodes.example.toml                            ask every node what it has
+#     ./dfb fleet run -c configs/quick.toml --nodes configs/nodes.example.toml        the runs of a job file, on these nodes
+#
+# Copy it and put your machines in. docs/scaling.md explains every key and says what a node must hold. The file is read
+# again in every round of the scheduler: a node may be added, set aside (ready = false) or changed while runs are under way.
+# Every name, path and number below is an example.
+
+[fleet]                        # the scheduler itself; every key may be left out (the values here are the defaults)
+round = 60                     # seconds between two rounds
+timeout = 60                   # seconds a node has to answer a short command (its state, a start, a stop)
+collect_timeout = 3600         # seconds for packing a finished run on its node, and as many again for copying it home
+collect = "light"              # what is brought home: "light" = all but the sessions' working directories; "full" = everything
+collectors = 2                 # runs that are brought home at a time
+parallel = 16                  # nodes that are asked at a time
+grace = 30                     # seconds after a start in which a worker that cannot be seen yet is not taken for gone
+restarts = 2                   # how often a run whose worker is gone is started again before it counts as failed (and how many
+                               # failed starts a run is forgiven once a start of it has failed on every node that could take it)
+recheck = 1800                 # seconds after which a node is asked again whether it has what a kind of waiting run needs
+split = false                  # true: every run may be split over nodes; or patterns of run names: ["big_*"]
+
+[defaults]                     # what every node has unless its own table says otherwise ({name}: the node's name)
+run = "ssh {name}"                             # how a shell command is run on the node: the command is appended as ONE argument
+fetch = "scp {name}:{src} {dst}"               # how one file of the node is copied home
+mode = "docker"                                # the worker runs in the benchmark's image ...
+image = "dream-folding-bench:1.0.0"            # ... this one, as the node knows it (docker/README.md)
+docker = "docker"                              # the docker command there ("sudo -n docker")
+docker_socket = "/var/run/docker.sock"         # the Docker socket there: given to the worker of a run with container isolation
+                                               # (dfb run --isolation container), and to no other; false: the node takes no such run
+runs = "~/dfb/runs"                            # where runs are written on the node (~/ is the home of the account there)
+min_free_gb = 10                               # a node with less free space there gets no further run
+remove_after_collect = false                   # true: a run that is home and verified is removed from the node
+pdb_views = "/data/pdb_views"                  # the dated views of the PDB (open-book runs)
+seqdb = "/data/seqdb"                          # one directory per sequence database (open-book and sequence-only runs)
+adc = "~/dfb/creds/adc.json"                   # application-default credentials, for models on Vertex AI
+env = {GOOGLE_CLOUD_PROJECT = "my-cloud-project"}   # the worker's environment; written on its command line, so no keys here
+references = {casp16 = "~/dfb/references/casp16", casp12 = "~/dfb/references/casp12"}   # the reference structures, by dataset
+
+[[nodes]]
+name = "n01"
+
+[[nodes]]
+name = "n02"
+sessions = 24                                  # at most this many sessions at a time on this node (default: its session cores)
+docker_socket = false                          # no worker of this node is given its Docker: runs with container isolation go elsewhere
+
+[[nodes]]                                      # a node behind a cloud's own command line: the same two lines, other words
+name = "n03"
+vars = {zone = "zone-a"}                       # words of your own for the two lines
+run = "gcloud compute ssh {name} --zone {zone} --command"
+fetch = "gcloud compute scp --zone {zone} {name}:{src} {dst}"
+seqdb = {UniRef30_2023_02 = "/disk1/UniRef30_2023_02", bfd = "/disk2/bfd", mgnify = "/disk2/mgnify"}   # databases that are not under one directory
+docker = "sudo -n docker"
+user = "1005:1005"                             # the account the containers run as, when the data on the node is readable by one account only
+sudo = "sudo -n"                               # then packing and removing a run's files needs this in front
+pyrosetta = "~/dfb/pyrosetta"                  # holds pyrosetta/ and rosetta/: only for runs with --evaluator rosetta
+env_file = "~/dfb/keys.env"                    # NAME=value lines ON THE NODE (keys of model providers): only this path travels
+mounts = ["/opt/extra:/opt/extra:ro"]          # any further mount, as docker's -v takes it: from a full path on the node (no Docker volume)
+ready = false                                  # set aside: it gets no further run; what is on it is still watched and brought home
+
+[[nodes]]                                      # a machine without the image: the worker is ./dfb of a checkout there
+name = "n04"
+mode = "native"
+checkout = "~/dream-folding-bench"             # `dfb fleet setup` brings this checkout there; the node's own machine.json in it says where its data is
+runs = "~/dfb/runs"
+env = {DFB_DOCKER = "sudo -n docker", SESSION_MEMORY_GB = "8"}   # for runs with container isolation: its docker command, and the most
+                                               # memory one session's container may use there, in gigabytes (or both in its machine.json)
+
+[[nodes]]                                      # this machine, without the image
+name = "here"
+run = "local"                                  # no `fetch`: a file is copied as it is
+mode = "native"
+checkout = "/opt/dream-folding-bench"          # holds ./dfb (and machine.json, which says where this machine's data is)
+runs = "/scratch/dfb/runs"
+env = {SESSION_CORES = "16"}                   # this node gives 16 cores to sessions
+
+# Limits: sessions that may be under way at a time, over all nodes, for the runs that match. A run starts only when every
+# limit it matches has room for all the sessions it takes at a time. Patterns as a shell has them (claude-*).
+# A limit counts the runs of this scheduler's own state. What else uses the same quota (other experiments, a second
+# scheduler with another --state) is not seen: give the limit your part of the quota, or use another location.
+[[limits]]
+provider = "vertex"
+model = "claude-fable-*"
+max_sessions = 106             # at each endpoint, when the limit names endpoints
+start_gap = 6                  # seconds between two session starts; the next run starts when the sessions of the one before have started
+endpoints = [                  # the same models at several places, each with max_sessions of its own: a run whose job
+  {GOOGLE_CLOUD_LOCATION = "global"},          # file names none is given the one with the fewest sessions under way
+  {GOOGLE_CLOUD_LOCATION = "us"},
+  {GOOGLE_CLOUD_LOCATION = "eu"},
+]
+
+[[limits]]
+agent = "gemini-cli"
+max_sessions = 48
+start_gap = 30

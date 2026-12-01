@@ -1,0 +1,32 @@
+{
+ "_about": "List prices in US dollars per million tokens: [input, output, cached input]. Used ONLY where an agent program reports no cost itself and its closing record gives token counts with a total (`total_tokens`, with `input` and `cached`: Gemini CLI, `mini`, `antigravity`, `opencode`): the cost is then worked out from `prices`, at the price of a short request whatever its length (docs/models.md). An agent program that reports its cost (Claude Code) is taken at its word and needs no entry here. The entries of the GPT models and the whole of `long` are for the reader: the code prices no Codex session (its token record has no total; on a subscription there is no price of its own) and reads `long` nowhere. `long`: models whose list price depends on the length of the request: [tokens, [input, output, cached input]] are the prices of a request with more input tokens than that number; `prices` holds the price of the shorter requests. `read`: the day each price was read from the provider's public price page. `notes`: what that page announced. List prices change: read them again before quoting a cost, and add the models you run.",
+ "prices": {
+  "gemini-4-carbon": [2.0, 10.0, 0.10],
+  "gemini-4-argon": [2.0, 10.0, 0.10],
+  "gemini-4-neon": [3.0, 15.0, 0.15],
+  "gemini-4-hydrogen": [1.5, 7.5, 0.075],
+  "gemini-3.8-flash": [0.75, 3.75, 0.075],
+  "gemini-3.1-pro-preview": [2.0, 12.0, 0.20],
+  "gpt-6.2-sol": [2.0, 10.0, 0.10]
+ },
+ "long": {
+  "gpt-6.2-sol": [272000, [4.0, 15.0, 0.20]],
+  "gemini-3.1-pro-preview": [200000, [4.0, 18.0, 0.40]]
+ },
+ "read": {
+  "gemini-4-carbon": "24 November 2026, Gemini API price page",
+  "gemini-4-argon": "24 November 2026, Gemini API price page",
+  "gemini-4-neon": "24 November 2026, Gemini API price page",
+  "gemini-4-hydrogen": "24 November 2026, Gemini API price page",
+  "gemini-3.8-flash": "25 November 2026, Gemini API price page",
+  "gemini-3.1-pro-preview": "25 November 2026, Gemini API price page",
+  "gpt-6.2-sol": "25 November 2026, OpenAI API price page"
+ },
+ "notes": {
+  "gemini-4-carbon": "the page announced that this price doubles on 1 December 2026",
+  "gemini-4-argon": "the page announced that this price doubles on 1 December 2026",
+  "gemini-3.8-flash": "the page announced that this price doubles on 1 January 2027",
+  "gemini-3.1-pro-preview": "the price of prompts of up to 200,000 tokens; `long` has the price of longer ones",
+  "gpt-6.2-sol": "the price of requests of up to 272,000 input tokens; `long` has the price of longer ones. The published runs with this model were made on a subscription"
+ }
+}

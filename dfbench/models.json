@@ -1,0 +1,20 @@
+{
+ "_about": "How models are named in tables: model id, as it is given to the agent program and stored in a run's run.json -> the name shown and the organisation that makes the model. A model that is not listed is shown by its id. `_agents` does the same for agent programs (the id is the name of the directory under agents/). Add yours; nothing but the tables reads this file.",
+ "claude-fable-5-2": {"name": "Claude Fable 5.2", "organisation": "Anthropic"},
+ "claude-fable-5-1": {"name": "Claude Fable 5.1", "organisation": "Anthropic"},
+ "claude-opus-5-5": {"name": "Claude Opus 5.5", "organisation": "Anthropic"},
+ "claude-opus-5": {"name": "Claude Opus 5", "organisation": "Anthropic"},
+ "claude-sonnet-5-5": {"name": "Claude Sonnet 5.5", "organisation": "Anthropic"},
+ "gemini-4-neon": {"name": "Gemini 4 Neon", "organisation": "Google"},
+ "gemini-4-argon": {"name": "Gemini 4 Argon", "organisation": "Google"},
+ "gemini-4-carbon": {"name": "Gemini 4 Carbon", "organisation": "Google"},
+ "gemini-4-hydrogen": {"name": "Gemini 4 Hydrogen", "organisation": "Google"},
+ "gemini-3.8-flash": {"name": "Gemini 3.8 Flash", "organisation": "Google"},
+ "gemini-3.1-pro-preview": {"name": "Gemini 3.1 Pro", "organisation": "Google"},
+ "gpt-6.2-sol": {"name": "GPT-6.2 Sol", "organisation": "OpenAI"},
+ "_agents": {
+  "claude-code": {"name": "Claude Code"},
+  "gemini-cli": {"name": "Gemini CLI"},
+  "codex": {"name": "Codex CLI"}
+ }
+}

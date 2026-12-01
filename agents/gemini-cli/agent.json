@@ -1,0 +1,144 @@
+{
+ "about": "Gemini CLI (`gemini -p`), models served through Vertex AI. The session holds no credentials: it is given the address of the gateway (dfbench/sandbox/gateway_vertex.py) as the Vertex endpoint and a key that is none; the gateway adds the real credentials, serves the session's model only and refuses every tool run by the provider (web search, URL reading, code execution). The CLI's own web, subagent and skill tools are switched off through the settings file written into the session. The same file sets the model's thinking level to the run's effort (the CLI itself sends none, which leaves the model at its default: HIGH for gemini-4-neon and gemini-4-hydrogen, MEDIUM for gemini-4-carbon and gemini-4-argon; the highest levels are XHIGH for the first two and HIGH for the others). The CLI's file tools refuse paths that lead out of the working directory, and the data, viewer and evaluator directories are links: they are named to the CLI as further workspace directories (`--include-directories`), or its `read_file` could not open `pdb/README.txt`. Tested with Gemini CLI 0.71.1. Two settings are not the CLI's defaults: it waits 30 minutes for an answer to begin (with its default, 60 seconds, it gives up calls of models that think for longer before their first word; 21 of the 36 Gemini runs of the published main results still had this default and the next (VERSIONS.md)), and it compresses a long conversation with the session's own model (by default another model, which the gateway does not serve: the refused call would end the session).",
+ "program": "gemini",
+ "version": "0.71.1",
+ "install": {
+  "npm": "@google/gemini-cli"
+ },
+ "argv": [
+  "{PROGRAM}",
+  "-p",
+  "{PROMPT}",
+  "-m",
+  "{MODEL}",
+  "--include-directories",
+  "{LINKED_DIRS}",
+  "--yolo",
+  "--output-format",
+  "stream-json"
+ ],
+ "env": {
+  "GEMINI_CLI_HOME": "{PRIVATE}/home",
+  "GEMINI_CLI_TRUST_WORKSPACE": "true",
+  "GEMINI_TELEMETRY_ENABLED": "false",
+  "GEMINI_API_HEADERS_TIMEOUT_MS": "1800000"
+ },
+ "files": {
+  "{PRIVATE}/home/.gemini/settings.json": {
+   "tools": {
+    "exclude": [
+     "google_web_search",
+     "web_fetch",
+     "invoke_agent",
+     "activate_skill",
+     "enter_plan_mode",
+     "save_memory"
+    ]
+   },
+   "privacy": {
+    "usageStatisticsEnabled": false
+   },
+   "modelConfigs": {
+    "customOverrides": [
+     {
+      "match": {
+       "model": "{MODEL}"
+      },
+      "modelConfig": {
+       "generateContentConfig": {
+        "thinkingConfig": {
+         "thinkingLevel": "{EFFORT}"
+        }
+       }
+      }
+     }
+    ],
+    "customAliases": {
+     "chat-compression-default": {
+      "modelConfig": {
+       "model": "{MODEL}"
+      }
+     },
+     "chat-compression-3-pro": {
+      "modelConfig": {
+       "model": "{MODEL}"
+      }
+     },
+     "chat-compression-3-flash": {
+      "modelConfig": {
+       "model": "{MODEL}"
+      }
+     },
+     "chat-compression-3.1-flash-lite": {
+      "modelConfig": {
+       "model": "{MODEL}"
+      }
+     },
+     "chat-compression-2.5-pro": {
+      "modelConfig": {
+       "model": "{MODEL}"
+      }
+     },
+     "chat-compression-2.5-flash": {
+      "modelConfig": {
+       "model": "{MODEL}"
+      }
+     },
+     "chat-compression-2.5-flash-lite": {
+      "modelConfig": {
+       "model": "{MODEL}"
+      }
+     }
+    }
+   },
+   "model": {
+    "requestTimeoutMs": 1800000
+   }
+  }
+ },
+ "providers": [
+  "vertex",
+  "google"
+ ],
+ "endpoints": {
+  "vertex": {
+   "about": "The CLI's own Vertex AI mode. An answer is read to its end before any of it reaches the CLI, which ends a whole session on an answer that stops in the middle.",
+   "gateway_env": {
+    "GOOGLE_VERTEX_BASE_URL": "http://127.0.0.1:{PORT}/{SECRET}",
+    "GOOGLE_GENAI_USE_VERTEXAI": "true",
+    "GOOGLE_API_KEY": "none-the-gateway-holds-the-credentials"
+   },
+   "gateway": {
+    "whole_answers": true
+   }
+  },
+  "gemini": {
+   "about": "The Gemini API with a key, or any provider with its interface, Vertex AI behind the gateway included. The key is a placeholder, the gateway holds the real one. The CLI must be told its method in the settings file (security.auth.selectedType): given an address of its own for the API it takes the method `gateway` from the environment, which its headless mode refuses (`Invalid auth method selected`). A settings file given here replaces the one above, so it is that file with this one entry added (tests/test_gateway_api.py holds the two together). With it the CLI sends what it sends in its Vertex AI mode, word for word (seen with 0.71.1, the requests of the two modes side by side): the same tools, system instruction and thinking level. As there, it calls another model on its own account from time to time (gemini-3-flash-preview, about once in fifteen turns); the gateway refuses those calls and the session goes on. An answer is read to its end before any of it reaches the CLI, as with Vertex AI. Checked end to end against Vertex AI behind the gateway's Gemini interface (tests/e2e); not checked against the Gemini API itself (no key was used).",
+   "gateway_env": {
+    "GOOGLE_GEMINI_BASE_URL": "http://127.0.0.1:{PORT}/{SECRET}",
+    "GEMINI_API_KEY": "none-the-gateway-holds-the-credentials"
+   },
+   "files": {
+    "{PRIVATE}/home/.gemini/settings.json": {
+     "security": {
+      "auth": {
+       "selectedType": "gemini-api-key"
+      }
+     }
+    }
+   },
+   "gateway": {
+    "whole_answers": true
+   }
+  }
+ },
+ "stream": "gemini",
+ "images": "yes",
+ "effort": "HIGH",
+ "efforts": [
+  "LOW",
+  "MEDIUM",
+  "HIGH",
+  "XHIGH"
+ ]
+}

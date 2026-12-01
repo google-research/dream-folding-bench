@@ -1,0 +1,74 @@
+{
+ "about": "Claude Code (`claude -p`). One agent with the tools Bash, Read, Write, Edit, Glob and Grep: no web tool, no sub-agents, no memory across sessions; no settings of the machine reach it (its configuration directory is the session's own, and the workspace starts empty). Tested with Claude Code 2.1.330 on Vertex AI (every Claude result published with the benchmark); the Anthropic API endpoint is checked against Vertex AI behind the gateway's Anthropic interface.",
+ "program": "claude",
+ "version": "2.1.330",
+ "install": {
+  "npm": "@anthropic-ai/claude-code"
+ },
+ "argv": [
+  "{PROGRAM}",
+  "-p",
+  "{PROMPT}",
+  "--model",
+  "{MODEL}",
+  "--effort",
+  "{EFFORT}",
+  "--output-format",
+  "stream-json",
+  "--verbose",
+  "--max-turns",
+  "{TURNS}",
+  "--tools",
+  "Bash,Read,Write,Edit,Glob,Grep",
+  "--dangerously-skip-permissions"
+ ],
+ "env": {
+  "CLAUDE_CONFIG_DIR": "{PRIVATE}/cfg",
+  "CLAUDE_CODE_TMPDIR": "{PRIVATE}/tmp",
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+  "DISABLE_AUTOUPDATER": "1",
+  "DISABLE_TELEMETRY": "1",
+  "DISABLE_ERROR_REPORTING": "1",
+  "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+  "CLAUDE_CODE_EFFORT_LEVEL": "{EFFORT}",
+  "BASH_DEFAULT_TIMEOUT_MS": "600000",
+  "BASH_MAX_TIMEOUT_MS": "1800000"
+ },
+ "providers": [
+  "vertex",
+  "anthropic"
+ ],
+ "endpoints": {
+  "vertex": {
+   "about": "Claude Code's own Vertex AI mode; the gateway stands where Vertex AI would.",
+   "env": {
+    "CLAUDE_CODE_USE_VERTEX": "1",
+    "CLAUDE_CODE_SKIP_VERTEX_AUTH": "1"
+   },
+   "pass_env": [
+    "ANTHROPIC_VERTEX_PROJECT_ID",
+    "CLOUD_ML_REGION"
+   ],
+   "gateway_env": {
+    "ANTHROPIC_VERTEX_BASE_URL": "http://127.0.0.1:{PORT}/{SECRET}/v1"
+   }
+  },
+  "anthropic": {
+   "about": "Claude Code with a key and an address of its own (ANTHROPIC_BASE_URL): the Anthropic API, or any provider with its interface, Vertex AI behind the gateway included. The key is a placeholder, the gateway holds the real one. The command line and the settings are those of the Vertex AI endpoint: one agent, the six tools, no web tool, no memory. What the program itself does differently in this mode (seen with 2.1.330, the requests of the two modes side by side): the first line of its system prompt reads `You are a Claude agent, built on Anthropic's Claude Agent SDK.` instead of `You are Claude Code, Anthropic's official CLI for Claude.`, and one clause about fast mode names another model; it declares one more tool, a placeholder the model is told never to call (for loading tools later, of which a session has none); it asks the API in so many words to keep all thinking blocks (`context_management`); it sends three more `anthropic-beta` values, for these; and its calls that count tokens are answered, where the Vertex AI gateway refuses them. In the sessions checked it called no other model and no other path; after a safeguard's stop it calls its fallback model as with Vertex AI, which the gateway refuses unless the run names that model. Checked end to end against Vertex AI behind the gateway's Anthropic interface (tests/e2e); not checked against the Anthropic API itself (no key was used).",
+   "gateway_env": {
+    "ANTHROPIC_BASE_URL": "http://127.0.0.1:{PORT}/{SECRET}",
+    "ANTHROPIC_API_KEY": "none-the-gateway-holds-the-credentials"
+   }
+  }
+ },
+ "stream": "claude",
+ "images": "yes",
+ "effort": "max",
+ "efforts": [
+  "low",
+  "medium",
+  "high",
+  "xhigh",
+  "max"
+ ]
+}

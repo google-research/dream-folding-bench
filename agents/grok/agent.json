@@ -1,0 +1,37 @@
+{
+ "about": "NOT TESTED: written from the program's documentation and never run in a session. xAI Grok Build CLI (`grok -p`, https://docs.x.ai/build/overview; its pages on headless scripting, the command line and permissions). The program takes its key from the environment and no way was looked for to give it an address of another kind, so its only endpoint is `proxy`: the session holds the key (XAI_API_KEY, copied from the environment of whoever starts the run) and reaches api.x.ai and nothing else. That is weaker than a gateway: nothing stops a session calling another model of that provider, and no tool run by the provider is refused on the way, so the switches on the command line are all that keeps the web out: web search and web fetch off, and memory across sessions, sub-agents and the update check off. Before any result is made with it: run it once, look at what the model is offered (agents/README.md, 'What must hold for every agent'), find out whether its Read tool shows image files to the model (`images` is unknown), and give `stream` a reader for its records if `generic-json` does not understand them.",
+ "program": "grok",
+ "argv": [
+  "{PROGRAM}",
+  "-p",
+  "{PROMPT}",
+  "-m",
+  "{MODEL}",
+  "--effort",
+  "{EFFORT}",
+  "--output-format",
+  "streaming-json",
+  "--always-approve",
+  "--max-turns",
+  "{TURNS}",
+  "--no-auto-update",
+  "--disable-web-search",
+  "--disallowed-tools",
+  "WebSearch,WebFetch",
+  "--no-memory",
+  "--no-subagents"
+ ],
+ "endpoints": {
+  "proxy": {
+   "about": "The session holds the key and reaches the provider's host through a proxy that lets nothing else through. NOT TESTED.",
+   "allow": [
+    "api.x.ai"
+   ],
+   "pass_env": [
+    "XAI_API_KEY"
+   ]
+  }
+ },
+ "stream": "generic-json",
+ "images": "unknown"
+}

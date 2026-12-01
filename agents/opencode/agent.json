@@ -1,0 +1,146 @@
+{
+ "about": "NOT USABLE YET: no session with a model has been made with this description as it is now. opencode is built with the Bun runtime, which asks the C library at its start where the stack of its first thread is; glibc answers that from /proc/self/maps, a session of the benchmark may read nothing under /proc, and under the sandbox the runtime stops within milliseconds (`panic(main thread): abort() called`), before any model call. No setting of opencode avoids it. So the description runs under container isolation only and asks for the one exception it needs: the /proc of the session's own container readable (`isolation`, `container`; README.md beside this file: what stops the program, what was tried, what was checked). In such a container, with the program of a session image that was built with it (docker/build.sh --agents opencode; install.sh), the program was seen WITHOUT a model: it starts, and whole runs against a stand-in for a provider went through for both interfaces (tests/e2e/test_opencode_e2e.py). The three sessions with a model that README.md reports were made earlier, under the sandbox, with ONE more thing readable than a session has there, the program's own /proc/self/maps; what is said below of the program's requests was seen then and again at the stand-in. opencode (`opencode run`; npm package opencode-ai), the open-source terminal agent, run headless as one agent. The settings file is written into the session's private directory and named with OPENCODE_CONFIG. It holds one provider, `bench`, whose address is the session's gateway and whose key is a placeholder (the gateway holds the credentials, serves the session's model only and refuses tools run by the provider), and one model, the session's, also for opencode's own side calls (`small_model`). Off: web fetch, web search, sub-agents (the task tool and the two built-in sub-agents), skills, questions to a user, sharing, the update check, the fetch of the model catalogue, plugins, language servers, formatters, file snapshots, the file watcher; nothing in the working directory is read as configuration or as instructions. The model is offered bash, read, write, edit, glob, grep and todowrite (a to-do list of its own), and no tool asks for permission. opencode's home, data and state are the session's own directory, new for every session: no memory across sessions. The task text is given on the standard input: as a command-line argument opencode would put it in quotation marks. The session has a fixed title, or opencode would ask the model for one in a call of its own. The effort is opencode's model variant (`--variant`): for Claude 4.7 and later behind the Anthropic interface the five levels become the interface's effort with adaptive thinking; behind the chat interface low, medium and high become `reasoning_effort`; a level opencode has no variant for is LEFT OUT WITHOUT A WORD, and `default` names none on purpose. Declared for every model, because opencode's own catalogue is not read: reasoning, tool calls, pictures as input (its read tool then passes an image file to the model: `images`), a context window of 200,000 tokens (beyond it opencode compresses the conversation, with the session's model) and 32,000 output tokens a call; a model with other limits, or without picture input, needs a copy of this file with its own. A shell command without a time limit of its own may run ten minutes (opencode's default is two; the benchmark gives Claude Code the same ten). opencode takes no turn limit. Its grep and glob tools need ripgrep (`rg`) on the session's PATH: the install step puts it beside the program in the image, and `program_dirs` lets a session read and run that directory. Written for opencode 1.19.6; checked with claude-fable-5-2 on Vertex AI behind the gateway's Anthropic interface (the earlier sessions).",
+ "program": "opencode",
+ "version": "1.19.6",
+ "install": {
+  "npm": "opencode-ai"
+ },
+ "isolation": "container",
+ "container": {
+  "proc": true
+ },
+ "program_dirs": [
+  "/opt/dfb/agents/extra/opencode/bin"
+ ],
+ "argv": [
+  "{PROGRAM}",
+  "run",
+  "--pure",
+  "--format",
+  "json",
+  "--thinking",
+  "--auto",
+  "--title",
+  "session",
+  "--model",
+  "bench/{MODEL}",
+  "--variant",
+  "{EFFORT}"
+ ],
+ "stdin": "{PROMPT}",
+ "env": {
+  "OPENCODE_CONFIG": "{PRIVATE}/cfg/opencode.json",
+  "OPENCODE_DISABLE_PROJECT_CONFIG": "true",
+  "OPENCODE_DISABLE_AUTOUPDATE": "true",
+  "OPENCODE_DISABLE_MODELS_FETCH": "true",
+  "OPENCODE_DISABLE_DEFAULT_PLUGINS": "true",
+  "OPENCODE_DISABLE_LSP_DOWNLOAD": "true",
+  "OPENCODE_EXPERIMENTAL_DISABLE_FILEWATCHER": "true",
+  "OPENCODE_EXPERIMENTAL_BASH_DEFAULT_TIMEOUT_MS": "600000"
+ },
+ "files": {
+  "{PRIVATE}/cfg/opencode.json": {
+   "model": "bench/{MODEL}",
+   "small_model": "bench/{MODEL}",
+   "enabled_providers": [
+    "bench"
+   ],
+   "provider": {
+    "bench": {
+     "name": "benchmark gateway",
+     "options": {
+      "baseURL": "http://127.0.0.1:{PORT}/{SECRET}/v1",
+      "apiKey": "none-the-gateway-holds-the-credentials",
+      "timeout": false,
+      "headerTimeout": 1800000,
+      "chunkTimeout": 1800000
+     },
+     "models": {
+      "{MODEL}": {
+       "name": "{MODEL}",
+       "reasoning": true,
+       "tool_call": true,
+       "attachment": true,
+       "modalities": {
+        "input": [
+         "text",
+         "image"
+        ],
+        "output": [
+         "text"
+        ]
+       },
+       "limit": {
+        "context": 200000,
+        "output": 32000
+       }
+      }
+     }
+    }
+   },
+   "permission": {
+    "*": "allow",
+    "external_directory": "allow",
+    "doom_loop": "allow",
+    "webfetch": "deny",
+    "websearch": "deny",
+    "task": "deny",
+    "skill": "deny",
+    "question": "deny"
+   },
+   "agent": {
+    "general": {
+     "disable": true
+    },
+    "explore": {
+     "disable": true
+    }
+   },
+   "share": "disabled",
+   "autoupdate": false,
+   "snapshot": false,
+   "lsp": false,
+   "formatter": false,
+   "plugin": [],
+   "mcp": {},
+   "instructions": []
+  }
+ },
+ "endpoints": {
+  "anthropic": {
+   "about": "The Anthropic Messages interface (opencode's bundled @ai-sdk/anthropic): the Anthropic API, or any provider with that interface, Vertex AI behind the gateway included. Checked end to end with claude-fable-5-2 on Vertex AI in the earlier sessions under the sandbox (see `about`), and against a stand-in in a session's container; not checked against the Anthropic API itself (no key was used).",
+   "files": {
+    "{PRIVATE}/cfg/opencode.json": {
+     "provider": {
+      "bench": {
+       "npm": "@ai-sdk/anthropic"
+      }
+     }
+    }
+   }
+  },
+  "openai-chat": {
+   "about": "OpenAI chat completions (opencode's bundled @ai-sdk/openai-compatible): OpenRouter, xAI, self-hosted models, Vertex AI's chat endpoint. NOT TESTED with a model. Against a stand-in for a provider opencode sent function tools only, `reasoning_effort` for low, medium and high, and a picture its read tool had read as a `data:` address in a user message.",
+   "files": {
+    "{PRIVATE}/cfg/opencode.json": {
+     "provider": {
+      "bench": {
+       "npm": "@ai-sdk/openai-compatible"
+      }
+     }
+    }
+   }
+  }
+ },
+ "stream": "stream.py:events",
+ "images": "yes",
+ "effort": "high",
+ "efforts": [
+  "default",
+  "low",
+  "medium",
+  "high",
+  "xhigh",
+  "max"
+ ]
+}

@@ -1,0 +1,49 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+# The tests that need neither a model nor the data, under the oldest Python the code is written for and a newer one:
+# every place pyproject.toml names (the benchmark's own code, the data scripts, the files of the image). A test whose
+# need a runner lacks is skipped and says so: the sandbox (Landlock of version 6), the Python of the sessions, the
+# reference structures, the evaluators' libraries, the session image of container isolation. The first lines of the
+# tests' output say what the runner has of them (not with -q, which leaves those lines out).
+# What a green run here does not say: nothing here runs a session (this workflow installs no Python of the sessions, and
+# a hosted runner's kernel may lack Landlock of version 6), so every test that runs one is skipped, most of
+# tests/test_run.py and tests/test_run_safety.py among them. What only those tests hold of a run (its sessions, and of
+# its books what is asked with real sessions alone) is not checked here: a fault there passes. What is held here all
+# the same, because it needs the built scorer alone: every measure of the scorer by its definition, the measures a run
+# writes into its lines (tests/test_scoring.py), and what the tests of a run ask with stand-ins for its sessions. The
+# rest is checked where sessions run: the same command, or scripts/check_release.sh, on a machine with the sandbox
+# (tests/README.md, "What a machine needs").
+name: tests
+on:
+  push:
+  pull_request:
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: the scorer and the libraries of the examiner's side
+        run: |
+          dfbench/scoring/build.sh
+          python -m pip install numpy scipy pytest
+      - name: the tests
+        run: python -m pytest

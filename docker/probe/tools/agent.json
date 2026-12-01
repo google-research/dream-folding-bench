@@ -1,0 +1,8 @@
+{
+ "about": "Probe of an image (docker/check_image.sh): inside a session's sandbox, try what a session is given: its Python, the evaluators of the run on a small all-atom chain, the viewer, time_left, and in the settings with data the PDB view, every file of the sequence databases, one hhblits search and one mmseqs search. Then the straight chain of the target as model.pdb. No model is called.",
+ "program": "{AGENT_DIR}/probe.py",
+ "argv": ["{PROGRAM}", "{PROMPT}"],
+ "endpoints": {"none": {}},
+ "stream": "text",
+ "images": "no"
+}

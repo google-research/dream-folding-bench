@@ -1,0 +1,22 @@
+# left out of the set after a bio-safety review: viral surface proteins and toxins, and every target that is doubtful by the
+# same concern: proteins of viruses (also of bacteriophages, also non-structural ones) and the partner proteins of the toxins.
+T0860	viral surface protein	fibre head of raptor adenovirus 1: the receptor-binding knob of the virion's fibre
+T0862	toxin	CdiA-CT toxin (tRNA nuclease) of uropathogenic E. coli 536; named 'EC536toxin' by the organisers
+T0868	toxin	CdiA-CT toxin (tRNA nuclease) of Burkholderia pseudomallei
+T0877	viral surface protein	GP1 receptor-binding domain of the glycoprotein of Whitewater Arroyo mammarenavirus (the arenaviral spike)
+T0880	viral surface protein	distal (head) domain of the fibre of mouse adenovirus 2
+T0884	toxin	CdiA toxin of Cupriavidus taiwanensis; named 'CdiAtox' by the organisers
+T0894	toxin	CdiA (contact-dependent inhibitor A) toxin of E. coli STEC_O31
+T0914	toxin	contact-dependent toxin CdiA of E. coli 3006
+T0859	doubtful, left out to be safe	coat protein of Acinetobacter phage AP205: a capsid protein of a virus of bacteria
+T0861	doubtful, left out to be safe	cysteine synthase CysK, crystallised in complex with the CdiA-CT toxin of T0862; a metabolic enzyme
+T0869	doubtful, left out to be safe	CdiI immunity protein (antitoxin) of the complex of T0868; Burkholderia pseudomallei
+T0870	doubtful, left out to be safe	CdiI immunity protein (antitoxin) of the complex of T0862
+T0874	doubtful, left out to be safe	2A protein of human parechovirus 1: a non-structural protein of the polyprotein, not on the virion
+T0875	doubtful, left out to be safe	2A2 protein of Ljungan virus 4: non-structural
+T0876	doubtful, left out to be safe	2A protein of Aichi virus A: non-structural
+T0885	doubtful, left out to be safe	CdiI immunity protein (antitoxin) of the complex of T0884
+T0895	doubtful, left out to be safe	CdiI immunity protein (antitoxin) of the complex of T0894
+T0902	doubtful, left out to be safe	major capsid protein of Propionibacterium phage PA6: a capsid protein of a virus of bacteria
+T0915	doubtful, left out to be safe	CdiI immunity protein (antitoxin) of the complex of T0914
+T0946	doubtful, left out to be safe	tailspike gp20 of Salmonella phage epsilon15: a surface protein of a virus of bacteria

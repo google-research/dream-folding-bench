@@ -1,0 +1,13 @@
+{
+ "_about": "Providers for the end-to-end check of the public interfaces without an API key (tests/e2e/test_endpoints_e2e.py): Vertex AI with application-default credentials, reached ONLY through the gateway for the public interfaces (dfbench/sandbox/gateway_api.py), not through the agent programs' own Vertex AI modes. Named to a run with DFB_PROVIDERS=tests/e2e/providers_vertex_only.json and -m vertex-anthropic/MODEL or -m vertex-gemini/MODEL.",
+ "vertex-anthropic": {
+  "about": "Claude models on Vertex AI behind the Anthropic Messages interface of the gateway.",
+  "apis": ["anthropic"],
+  "credentials": "adc"
+ },
+ "vertex-gemini": {
+  "about": "Gemini models on Vertex AI behind the Gemini interface of the gateway.",
+  "apis": ["gemini"],
+  "credentials": "adc"
+ }
+}

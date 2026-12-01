@@ -1,0 +1,20 @@
+# What a machine adds and what runs write: at the top of the checkout only (a `docs/runs/` or `scripts/data/` further down is
+# the repository's), and without a slash at the end, so that a link of the name is passed over like a directory (`runs` on
+# a disk with more room: git would take the link, and with it a path of the machine).
+/machine.json
+/nodes.toml
+/runs
+/replays
+# what the build scripts of a dataset download when they are given no directory, and the list one of them proposes
+# (datasets/casp12/README.md)
+/data
+/datasets/*/exclude_proposed.txt
+__pycache__/
+*.pyc
+.pytest_cache/
+# built on the machine (dfbench/scoring/build.sh)
+/dfbench/scoring/bin
+# the reference structures of the datasets are examiner-side files: obtained with the scripts in datasets/<name>/build
+/datasets/*/references
+# files put there take the place of downloads of the image build (docker/README.md)
+/docker/context

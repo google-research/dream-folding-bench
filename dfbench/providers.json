@@ -1,0 +1,53 @@
+{
+ "_about": "Where model calls go and how they are authorised. `apis`: the kinds of endpoint (the interfaces) the provider offers, in order of preference; a run uses the first one the agent program can talk to (agents/README.md), unless it names another with its provider: `-m PROVIDER:INTERFACE/MODEL`, for example vertex:openai-chat/gemini-4-neon (docs/models.md). A session never holds a credential: a gateway outside its sandbox adds it. Add providers of your own in a file named by DFB_PROVIDERS, in the same form; the name of a provider holds no colon. A provider with the OpenAI chat interface may name what its interface has beyond the interface's own definition: `chat_names` (names at the top of a call) and `chat_parts` (kinds of part in a message); the gateway refuses every other (docs/models.md).",
+ "vertex": {
+  "about": "Google Vertex AI (Claude and Gemini models) with application-default credentials: `gcloud auth application-default login`, and GOOGLE_CLOUD_PROJECT (or ANTHROPIC_VERTEX_PROJECT_ID). GOOGLE_CLOUD_LOCATION: global (default), us, eu or a region.",
+  "apis": ["vertex", "anthropic", "gemini", "openai-chat"],
+  "credentials": "adc"
+ },
+ "chatgpt": {
+  "about": "A ChatGPT subscription through the login of the Codex CLI (`codex login`; the file CODEX_AUTH_FILE, by default ~/.codex/auth.json).",
+  "apis": ["chatgpt"],
+  "credentials": "codex-login"
+ },
+ "anthropic": {
+  "about": "The Anthropic API with a key (ANTHROPIC_API_KEY).",
+  "apis": ["anthropic"],
+  "url": "https://api.anthropic.com",
+  "key_env": "ANTHROPIC_API_KEY",
+  "auth_header": "x-api-key",
+  "auth_prefix": ""
+ },
+ "openai": {
+  "about": "The OpenAI API with a key (OPENAI_API_KEY).",
+  "apis": ["openai-responses", "openai-chat"],
+  "url": "https://api.openai.com",
+  "key_env": "OPENAI_API_KEY",
+  "auth_header": "Authorization",
+  "auth_prefix": "Bearer "
+ },
+ "google": {
+  "about": "The Gemini API with a key (GEMINI_API_KEY).",
+  "apis": ["gemini"],
+  "url": "https://generativelanguage.googleapis.com",
+  "key_env": "GEMINI_API_KEY",
+  "auth_header": "x-goog-api-key",
+  "auth_prefix": ""
+ },
+ "openrouter": {
+  "about": "OpenRouter with a key (OPENROUTER_API_KEY): models of many providers behind the OpenAI chat-completions interface.",
+  "apis": ["openai-chat"],
+  "url": "https://openrouter.ai/api",
+  "key_env": "OPENROUTER_API_KEY",
+  "auth_header": "Authorization",
+  "auth_prefix": "Bearer "
+ },
+ "xai": {
+  "about": "The xAI API with a key (XAI_API_KEY).",
+  "apis": ["openai-chat"],
+  "url": "https://api.x.ai",
+  "key_env": "XAI_API_KEY",
+  "auth_header": "Authorization",
+  "auth_prefix": "Bearer "
+ }
+}

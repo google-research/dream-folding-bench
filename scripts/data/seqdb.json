@@ -1,0 +1,104 @@
+{
+ "_about": "The sequence databases of the datasets, in the versions of the published results: where each is downloaded, the size of its archive, and every file of it with its size in bytes and its SHA-256. A name here is the name in a dataset's dataset.json and the directory <DFB_DATA>/seqdb/<name>. `files`: what a search reads; `more`: what else the archive brings (the sessions of the published results saw these too); `links`: links inside the directory. `archive_bytes`: the exact size a download is held to (null: not recorded; the server is then asked, and `archive_bytes_about` is a rough size for the reckoning of disk room alone). scripts/data/get_seqdb.py downloads and unpacks them, scripts/data/check_data.py checks them, docs/data.md describes them. `how`: tar = an archive of the files; gunzip = one compressed file; uniref90-xml = the conversion written out in get_seqdb.py.",
+ "UniRef30_2023_02": {
+  "about": "UniRef30, release 2023_02 (HH-suite databases): UniProt sequences clustered at 30 % identity, every cluster an alignment; searched with hhblits",
+  "datasets": ["casp16"],
+  "url": "https://wwwuser.gwdg.de/~compbiol/uniclust/2023_02/UniRef30_2023_02_hhsuite.tar.gz",
+  "archive": "UniRef30_2023_02_hhsuite.tar.gz",
+  "archive_bytes": null,
+  "archive_bytes_about": 71000000000,
+  "archive_sha256": null,
+  "how": "tar",
+  "bytes": 280479568107,
+  "files": {
+   "UniRef30_2023_02_a3m.ffdata": [218410841490, "fc3a9b579339f60eab24eb8dcd29a0346f41f3ee69aa2edbe89cca5060825314"],
+   "UniRef30_2023_02_a3m.ffindex": [986967200, "a8769e91b555dbcbe40523617338bdafbdf33eb1cc9a3772d70bc427cdbf3fee"],
+   "UniRef30_2023_02_hhm.ffdata": [51112196683, "3611c571184801e731e8d2655467f1e4359600a6b5fb47edbe9f8523cfccbbf9"],
+   "UniRef30_2023_02_hhm.ffindex": [28407605, "c8f4f3f7816fb7f26631b3f9853287f0424ad3fba0e3d3ab7c81d6b3d3ec6159"],
+   "UniRef30_2023_02_cs219.ffdata": [9051302414, "99acd70c7e78acd0d70715e909690f3327bfb5e5bf0c9a822d4f7d8b8cf00793"],
+   "UniRef30_2023_02_cs219.ffindex": [889852336, "8270f6e2d51a3fd41505c4a0841fe47e4abb03f9a6ff5d2375812d53ec1dcd84"]
+  },
+  "more": {
+   "UniRef30_2023_02.md5sums": [379, "22403b10b8868ac47d46cd487c8f5ff81e5d914c68e6fc070631d656b9db344f"]
+  }
+ },
+ "bfd": {
+  "about": "BFD (Big Fantastic Database), the release of March 2019, bfd_metaclust_clu_complete_id30_c90_final_seq.sorted_opt: 2.2 billion genomic and metagenomic protein sequences in 66 million clusters, every cluster an alignment; searched with hhblits",
+  "datasets": ["casp16"],
+  "url": "https://storage.googleapis.com/alphafold-databases/casp14_versions/bfd_metaclust_clu_complete_id30_c90_final_seq.sorted_opt.tar.gz",
+  "archive": "bfd_metaclust_clu_complete_id30_c90_final_seq.sorted_opt.tar.gz",
+  "archive_bytes": 291649557441,
+  "archive_sha256": null,
+  "how": "tar",
+  "bytes": 1903057215664,
+  "files": {
+   "bfd_metaclust_clu_complete_id30_c90_final_seq.sorted_opt_a3m.ffdata": [1555724298013, "35b4069bc8045176b6963ce21824e11fb3a576516e7ad6b686a4c7947b5aff52"],
+   "bfd_metaclust_clu_complete_id30_c90_final_seq.sorted_opt_a3m.ffindex": [1817298807, "7ccfae9cec06407d7e89d2838834aa41a6e9013c7436b49d47bf17e7f58d9682"],
+   "bfd_metaclust_clu_complete_id30_c90_final_seq.sorted_opt_hhm.ffdata": [326882934659, "7aac249b9ec0835361f44c84921a194e587a38daecadf302e9dec44386c9fb36"],
+   "bfd_metaclust_clu_complete_id30_c90_final_seq.sorted_opt_hhm.ffindex": [129631317, "9285ef93a5d96a26296999937c19d91746a6fad7e3661f7110b417c3494d5ee2"],
+   "bfd_metaclust_clu_complete_id30_c90_final_seq.sorted_opt_cs219.ffdata": [16814534465, "2b6595a1614cd5257f12b38600b84109dacf0bbfbdddfca0f74c3a2c2695676b"],
+   "bfd_metaclust_clu_complete_id30_c90_final_seq.sorted_opt_cs219.ffindex": [1688518403, "73c09ab37097fad29ed3f730a0c00a49031b04badaaaf1878692d69eceac5977"]
+  }
+ },
+ "mgnify": {
+  "about": "MGnify protein clusters, release 2022_05: 623,796,864 representative sequences of metagenomic proteins, one FASTA file",
+  "datasets": ["casp16"],
+  "url": "https://ftp.ebi.ac.uk/pub/databases/metagenomics/peptide_database/2022_05/mgy_clusters.fa.gz",
+  "mirrors": ["https://storage.googleapis.com/alphafold-databases/v2.3/mgy_clusters_2022_05.fa.gz"],
+  "archive": "mgy_clusters_2022_05.fa.gz",
+  "archive_bytes": 72741135623,
+  "archive_sha256": null,
+  "how": "gunzip",
+  "bytes": 128579703018,
+  "files": {
+   "mgy_clusters_2022_05.fa": [128579703018, "9e7f50956c19cbcd8181dc5e9d7d6eebc08257cc858fc07d3ec88fd6b48dbbc9"]
+  }
+ },
+ "uniprot20_2016_02": {
+  "about": "uniprot20, release 2016_02 of 26 February 2016 (HH-suite databases): UniProt clustered at 20 % identity, every cluster an alignment; searched with hhblits",
+  "datasets": ["casp12"],
+  "url": "https://wwwuser.gwdg.de/~compbiol/data/hhsuite/databases/hhsuite_dbs/old-releases/uniprot20_2016_02.tgz",
+  "archive": "uniprot20_2016_02.tgz",
+  "archive_bytes": 11902954502,
+  "archive_sha256": "0cf2241e518bb06769e63dc611494a222af4062e27f938bc7d60c2ee0f8cbb66",
+  "how": "tar",
+  "bytes": 40840056315,
+  "files": {
+   "uniprot20_2016_02_a3m.ffdata": [31003485521, "068d09074d80d121f7cd0bb32e800cfb6dcada8dd5eac45f278e3ed9199b5cd5"],
+   "uniprot20_2016_02_a3m.ffindex": [198899687, "83f843355702a68fd2ed53ef94172428d92569a13db139cc07634f7e6239475c"],
+   "uniprot20_2016_02_hhm.ffdata": [5392871719, "d9c759ca6dca81935336d1189219756757aec1fcde03292bccbbfd037278741b"],
+   "uniprot20_2016_02_hhm.ffindex": [3002201, "738bbb21b76a062509ad83dd1ce84373f1df961a35fdeb0857e8b3cf026d89a1"],
+   "uniprot20_2016_02_cs219.ffdata": [1862658719, "3fbf25d2b4bd57a4b9520ae24d1c04b4439c49da8d2905167a8fe43e5601d50c"],
+   "uniprot20_2016_02_cs219.ffindex": [188865668, "b5e6c67dfa8edcea915a65f1f1c13303df45b7c864c14b22fd6bf4b19af3c4f7"]
+  },
+  "more": {
+   "uniprot20_2016_02.cs219": [1954734318, "81fd124b42d87ab301fba2b3c3b0e968a99303421266b9e086556170716e1d31"],
+   "uniprot20_2016_02.cs219.sizes": [18, "b3559abdfbc35a6b27cdd7f7b8c2da175f0da90dfaf657eb5296d4cae04aa5d4"],
+   "uniprot20_2016_02_a3m_db.index": [232056270, "a76efbd96f23419098513de32b1bf333e68bc25ec03549bff61c352a7bda4484"],
+   "uniprot20_2016_02_hhm_db.index": [3481557, "c9d7876cbb6d1331d273b22b573d7e892b6c18e418ea55266a6205dd1bac03ce"],
+   "md5sum": [637, "4ddc4adb6297a0d57c1061aa22a1ecc693ec56e0a1e1124668d88b3d9ff45f05"]
+  },
+  "links": {
+   "uniprot20_2016_02_a3m_db": "uniprot20_2016_02_a3m.ffdata",
+   "uniprot20_2016_02_hhm_db": "uniprot20_2016_02_hhm.ffdata"
+  }
+ },
+ "uniref90_2016_04": {
+  "about": "UniRef90 of UniProt release 2016_04 of 13 April 2016: the representative sequence of each of the 41,188,056 clusters, one FASTA file made from the XML of the release",
+  "datasets": ["casp12"],
+  "url": "https://ftp.uniprot.org/pub/databases/uniprot/previous_releases/release-2016_04/uniref/uniref2016_04.tar.gz",
+  "archive": "uniref2016_04.tar.gz",
+  "archive_bytes": 48319908013,
+  "archive_sha256": null,
+  "how": "uniref90-xml",
+  "bytes": 16196686745,
+  "files": {
+   "uniref90_2016_04.fasta": [16196679267, "b0795f798457aae247b82b689db1a767ddb96bd87fea7b1e0da6f575d5408498"]
+  },
+  "more": {
+   "README": [7148, "f21d487871968b437588f287492fa03450dfaa71b7218f7027d73db340d099a0"],
+   "uniref90.release_note": [310, "ed2cdc1092d631f91f107662e882a782d823dc11fc88ec5bb54f360266f2ecab"],
+   "COUNT": [20, "72ba0ea3df4e0cae0bf94e640d281ceeb4bfb607214f0da21663d6dc69dab955"]
+  }
+ }
+}

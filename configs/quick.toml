@@ -1,0 +1,15 @@
+about = "A first look: one agent on the subset v0 of CASP16 (20 targets, 28 units), both settings, once. Change agent and model."
+
+[defaults]
+dataset = "casp16"
+subset = "v0"
+minutes = 180
+evaluator = "geometry,physics"
+
+[[runs]]
+agent = "claude-code"
+model = "vertex/claude-fable-5-2"
+effort = "max"
+setting = ["open-book", "closed-book"]
+fallback = ["claude-opus-5"]
+name = "quick_{model}_{setting}"

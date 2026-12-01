@@ -1,0 +1,8 @@
+{
+ "_about": "The provider of the end-to-end check of opencode (tests/e2e/test_opencode_e2e.py): Claude models on Vertex AI with application-default credentials, reached ONLY through the Anthropic Messages interface of the gateway for the public interfaces (dfbench/sandbox/gateway_api.py). No key anywhere. Named to a run with DFB_PROVIDERS=tests/e2e/providers_opencode.json and -m vertex-anthropic/MODEL.",
+ "vertex-anthropic": {
+  "about": "Claude models on Vertex AI behind the Anthropic Messages interface of the gateway (`gcloud auth application-default login`, and GOOGLE_CLOUD_PROJECT).",
+  "apis": ["anthropic"],
+  "credentials": "adc"
+ }
+}

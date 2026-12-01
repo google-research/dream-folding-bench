@@ -1,0 +1,22 @@
+{
+ "name": "casp16",
+ "run_word": "set16",
+ "title": "CASP16 (2024)",
+ "about": "53 targets (75 evaluation units) of the regular tertiary-structure category of CASP16, official setting: the full target sequence, no domain boundaries, one model per target, every official evaluation unit scored separately.",
+ "settings": ["open-book", "closed-book", "sequence-only"],
+ "pdb_views": "PDB_VIEWS",
+ "seqdb": [
+  {"name": "UniRef30_2023_02", "key": "SEQDB_UNIREF30", "about": "UniRef30 2023_02, clustered alignments for hhblits"},
+  {"name": "bfd", "key": "SEQDB_BFD", "about": "BFD (2019), for hhblits"},
+  {"name": "mgnify", "key": "SEQDB_MGNIFY", "about": "MGnify 2022_05 protein clusters, FASTA"}
+ ],
+ "classes": {"field": "difficulty", "order": ["easy", "medium", "hard"], "about": "template availability, from the organisers' classification of each evaluation unit"},
+ "groupings": "groups.json",
+ "baselines": "casp16_public.json",
+ "baselines_shown": [
+  {"best": 1, "about": "the best group of CASP16 among those with a first model for every unit"},
+  {"group": "304", "name": "AlphaFold 3", "about": "the public AlphaFold 3 server, run for every target by the group AF3-server"},
+  {"group": "145", "name": "ColabFold", "about": "AlphaFold 2 with ColabFold's alignments, run by the group colabfold_baseline"}
+ ],
+ "references": "the organisers' domain-trimmed target files; build/fetch_raw.sh and build/build_refs.py make them (README.md)"
+}

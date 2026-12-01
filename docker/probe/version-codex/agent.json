@@ -1,0 +1,9 @@
+{
+ "about": "Probe of an image (docker/check_image.sh): the Codex CLI starts inside a session's sandbox and prints its version. No model is called.",
+ "program": "codex",
+ "argv": ["{PROGRAM}", "--version"],
+ "env": {"CODEX_HOME": "{PRIVATE}/cfg"},
+ "endpoints": {"none": {}},
+ "stream": "text",
+ "images": "no"
+}

@@ -1,0 +1,231 @@
+{
+ "about": "Gemini CLI (`gemini -p`) with ONE model: the published description (agents/gemini-cli/agent.json, whose `about` says how the program is set up) with one difference. The program makes model calls of its own beside the agent's, each under an alias of its settings (`modelConfigs`), and its own table names small models for most of them (gemini-3-flash-preview, a flash-lite model, gemini-3-pro-preview). A session's gateway serves the model under test only: with the published description those calls are refused, and what they are for does not happen. Here every alias of the program's own uses names the session's model (`customAliases`; seven uses, loop-detection among them, take their model from the alias `gemini-3-flash-base`, which is named once for all seven), so that every call of a session is answered by the model under test, at the run's thinking level, as with Claude Code. An alias keeps the use's own request settings (it says `extends` where the program's own does, because a custom alias takes the place of the program's own of that name whole) and gets its thinking level from the one rule of `customOverrides`, which holds for every call of the session's model; the four aliases whose own setting was a thinking budget are written without it. THIS CHANGES WHAT A SESSION DOES: results made with it are results of another entry than the published ones. What the program's own uses do in a headless session (read from the code of 0.71.1 and seen with a stand-in endpoint; tests/test_gemini_one_model.py): (1) loop-detection: at a session's 30th model call, and then every 5 to 15 calls, the program asks whether the last 20 entries of the conversation are an unproductive loop. Every published session that came so far asked gemini-3-flash-preview and was refused: nearly all refused calls of the published runs are this use (the others: compressions, before the published description named the session's model for them), and no check ever ran. An answer of 0.9 or more is asked for once more (loop-detection-double-check); confirmed, the program the first time puts a notice with the checker's words into the conversation (`System: Potential loop detected ...`) and goes on, and the second time ENDS THE SESSION: it prints `{\"type\": \"error\", \"severity\": \"warning\", \"message\": \"Loop detected, stopping execution\"}` and then a closing record with the status `success`. With this description the checks run: each is a call of the model at the run's level that the agent waits for, and a session can end that way. (2) chat-compression-*: as published: two calls when a conversation reaches half the context window. (3) Never called in a session of this description, whatever their aliases name: llm-edit-fixer and edit-corrector (tools.disableLLMCorrection is true by default; switched on, the fixer's search and replace texts, and the corrector's content, take the place of what the model wrote), next-speaker-checker (model.skipNextSpeakerCheck is true by default; switched on, the program says `Please continue.` by itself after an answer without a tool call), summarizer-shell (needs model.summarizeToolOutput; it gives the agent a summary in place of a command's output), summarizer-default, classifier, prompt-completion and fast-ack-helper (the interactive program, or a run that names no model), web-search, web-fetch and web-fetch-fallback (the web tools are excluded), context-snapshotter, agent-history-provider-summarizer and context-calibrator (experimental context management, off). Tested with Gemini CLI 0.71.1: against a stand-in for the model (the tests named above), and with one real session (gemini-4-neon at XHIGH, closed-book, twenty minutes: 16 calls, every one answered by the session's model and none refused; a model was delivered; the session was too short to come to the first loop check). No published result was made with this description: the published results were made with agents/gemini-cli/agent.json.",
+ "program": "gemini",
+ "version": "0.71.1",
+ "install": {
+  "npm": "@google/gemini-cli"
+ },
+ "argv": [
+  "{PROGRAM}",
+  "-p",
+  "{PROMPT}",
+  "-m",
+  "{MODEL}",
+  "--include-directories",
+  "{LINKED_DIRS}",
+  "--yolo",
+  "--output-format",
+  "stream-json"
+ ],
+ "env": {
+  "GEMINI_CLI_HOME": "{PRIVATE}/home",
+  "GEMINI_CLI_TRUST_WORKSPACE": "true",
+  "GEMINI_TELEMETRY_ENABLED": "false",
+  "GEMINI_API_HEADERS_TIMEOUT_MS": "1800000"
+ },
+ "files": {
+  "{PRIVATE}/home/.gemini/settings.json": {
+   "tools": {
+    "exclude": [
+     "google_web_search",
+     "web_fetch",
+     "invoke_agent",
+     "activate_skill",
+     "enter_plan_mode",
+     "save_memory"
+    ]
+   },
+   "privacy": {
+    "usageStatisticsEnabled": false
+   },
+   "modelConfigs": {
+    "customOverrides": [
+     {
+      "match": {
+       "model": "{MODEL}"
+      },
+      "modelConfig": {
+       "generateContentConfig": {
+        "thinkingConfig": {
+         "thinkingLevel": "{EFFORT}"
+        }
+       }
+      }
+     }
+    ],
+    "customAliases": {
+     "chat-compression-default": {
+      "modelConfig": {
+       "model": "{MODEL}"
+      }
+     },
+     "chat-compression-3-pro": {
+      "modelConfig": {
+       "model": "{MODEL}"
+      }
+     },
+     "chat-compression-3-flash": {
+      "modelConfig": {
+       "model": "{MODEL}"
+      }
+     },
+     "chat-compression-3.1-flash-lite": {
+      "modelConfig": {
+       "model": "{MODEL}"
+      }
+     },
+     "chat-compression-2.5-pro": {
+      "modelConfig": {
+       "model": "{MODEL}"
+      }
+     },
+     "chat-compression-2.5-flash": {
+      "modelConfig": {
+       "model": "{MODEL}"
+      }
+     },
+     "chat-compression-2.5-flash-lite": {
+      "modelConfig": {
+       "model": "{MODEL}"
+      }
+     },
+     "gemini-3-flash-base": {
+      "extends": "base",
+      "modelConfig": {
+       "model": "{MODEL}"
+      }
+     },
+     "gemini-2.5-flash-base": {
+      "extends": "base",
+      "modelConfig": {
+       "model": "{MODEL}"
+      }
+     },
+     "gemini-3.5-flash-base": {
+      "extends": "base",
+      "modelConfig": {
+       "model": "{MODEL}"
+      }
+     },
+     "loop-detection-double-check": {
+      "extends": "base",
+      "modelConfig": {
+       "model": "{MODEL}"
+      }
+     },
+     "classifier": {
+      "extends": "base",
+      "modelConfig": {
+       "model": "{MODEL}",
+       "generateContentConfig": {
+        "maxOutputTokens": 1024
+       }
+      }
+     },
+     "prompt-completion": {
+      "extends": "base",
+      "modelConfig": {
+       "model": "{MODEL}",
+       "generateContentConfig": {
+        "temperature": 0.3,
+        "maxOutputTokens": 16000
+       }
+      }
+     },
+     "fast-ack-helper": {
+      "extends": "base",
+      "modelConfig": {
+       "model": "{MODEL}",
+       "generateContentConfig": {
+        "temperature": 0.2,
+        "maxOutputTokens": 120
+       }
+      }
+     },
+     "edit-corrector": {
+      "extends": "base",
+      "modelConfig": {
+       "model": "{MODEL}"
+      }
+     },
+     "summarizer-default": {
+      "extends": "base",
+      "modelConfig": {
+       "model": "{MODEL}",
+       "generateContentConfig": {
+        "maxOutputTokens": 2000
+       }
+      }
+     },
+     "summarizer-shell": {
+      "extends": "base",
+      "modelConfig": {
+       "model": "{MODEL}",
+       "generateContentConfig": {
+        "maxOutputTokens": 2000
+       }
+      }
+     },
+     "agent-history-provider-summarizer": {
+      "modelConfig": {
+       "model": "{MODEL}"
+      }
+     },
+     "context-calibrator": {
+      "modelConfig": {
+       "model": "{MODEL}"
+      }
+     }
+    }
+   },
+   "model": {
+    "requestTimeoutMs": 1800000
+   }
+  }
+ },
+ "providers": [
+  "vertex",
+  "google"
+ ],
+ "endpoints": {
+  "vertex": {
+   "about": "The CLI's own Vertex AI mode. An answer is read to its end before any of it reaches the CLI, which ends a whole session on an answer that stops in the middle.",
+   "gateway_env": {
+    "GOOGLE_VERTEX_BASE_URL": "http://127.0.0.1:{PORT}/{SECRET}",
+    "GOOGLE_GENAI_USE_VERTEXAI": "true",
+    "GOOGLE_API_KEY": "none-the-gateway-holds-the-credentials"
+   },
+   "gateway": {
+    "whole_answers": true
+   }
+  },
+  "gemini": {
+   "about": "The Gemini API with a key, or any provider with its interface, Vertex AI behind the gateway included: as in the published description, whose `about` of this endpoint says how the program is told its method and what was checked there. With this description the program's own calls name the session's model here too (seen with the stand-in endpoint of tests/test_gemini_one_model.py, whose sessions go through this endpoint); no real model was called through it.",
+   "gateway_env": {
+    "GOOGLE_GEMINI_BASE_URL": "http://127.0.0.1:{PORT}/{SECRET}",
+    "GEMINI_API_KEY": "none-the-gateway-holds-the-credentials"
+   },
+   "files": {
+    "{PRIVATE}/home/.gemini/settings.json": {
+     "security": {
+      "auth": {
+       "selectedType": "gemini-api-key"
+      }
+     }
+    }
+   },
+   "gateway": {
+    "whole_answers": true
+   }
+  }
+ },
+ "stream": "gemini",
+ "images": "yes",
+ "effort": "HIGH",
+ "efforts": [
+  "LOW",
+  "MEDIUM",
+  "HIGH",
+  "XHIGH"
+ ]
+}

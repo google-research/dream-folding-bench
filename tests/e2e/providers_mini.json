@@ -1,0 +1,13 @@
+{
+ "_about": "Providers for the end-to-end check of the minimal agent without an API key (tests/e2e/test_mini_e2e.py): Vertex AI with application-default credentials, behind the gateway for the public interfaces (dfbench/sandbox/gateway_api.py). One entry per interface: a run takes the first interface its provider offers that the agent speaks, the minimal agent speaks both, and a Claude model must go through the Anthropic interface, a Gemini model through the OpenAI chat interface. Named to a run with DFB_PROVIDERS=tests/e2e/providers_mini.json and -m vertex-anthropic/MODEL or -m vertex-openai-chat/MODEL. The built-in provider does the same when the run names the interface (-m PROVIDER:INTERFACE/MODEL: -m vertex:anthropic/MODEL, -m vertex:openai-chat/MODEL; docs/models.md); these entries show the other way, a provider of one's own for each interface.",
+ "vertex-anthropic": {
+  "about": "Claude models on Vertex AI behind the Anthropic Messages interface of the gateway.",
+  "apis": ["anthropic"],
+  "credentials": "adc"
+ },
+ "vertex-openai-chat": {
+  "about": "Gemini models on Vertex AI behind the OpenAI chat interface of the gateway (Vertex AI's own OpenAI-compatible endpoint).",
+  "apis": ["openai-chat"],
+  "credentials": "adc"
+ }
+}

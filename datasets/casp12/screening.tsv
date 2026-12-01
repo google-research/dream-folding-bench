@@ -1,0 +1,91 @@
+target	in_set	units	flag	category	words	reason	description	organism	pdb	pdb_title	pdb_keywords	chain_description
+T0859	yes	1	review		capsid,coat protein,phage,viral	coat protein of Acinetobacter phage AP205: a capsid protein of a virus of bacteria	AP205 5jzr	Acinotebacter Phage AP205	5jzr	Solid-state MAS NMR structure of Acinetobacter phage 205 (AP205) coat protein in assembled capsid particles	VIRAL PROTEIN	Coat protein
+T0860	yes	1	exclude	viral surface protein	fiber,fibre,viral,virus	fibre head of raptor adenovirus 1: the receptor-binding knob of the virion's fibre	fibre head domain 5fjl	Raptor adeovirus 1	5fjl	Crystal structure of raptor adenovirus 1 fibre head, wild-type form	VIRAL PROTEIN	FIBER PROTEIN
+T0861	yes	1	review		toxi	cysteine synthase CysK, crystallised in complex with the CdiA-CT toxin of T0862; a metabolic enzyme	CysK 5j5v	E. coli	5j5v	CdiA-CT from uropathogenic Escherichia coli in complex with cognate immunity protein and CysK	TOXIN	Cysteine synthase A
+T0862	yes	1	exclude	toxin	toxi	CdiA-CT toxin (tRNA nuclease) of uropathogenic E. coli 536; named 'EC536toxin' by the organisers	EC536toxin 5j5v	E. coli	5j5v	CdiA-CT from uropathogenic Escherichia coli in complex with cognate immunity protein and CysK	TOXIN	tRNA nuclease CdiA
+T0863	yes	2	no				STRA6 5sy1	Danio rerio	5sy1	Structure of the STRA6 receptor for retinol uptake in complex with calmodulin	MEMBRANE PROTEIN/CALCIUM BINDING PROTEIN	STRA6
+T0864	yes	1	no				TIPRL 5d9g	Homo Sapiens	5d9g	Crystal structure of TIPRL, TOR signaling pathway regulator-like, in complex with peptide	PROTEIN BINDING	oligo peptide
+T0865	yes	1	no		antigen	'antigen' is in the keywords of the PDB entry of a human signalling adaptor (CIN85, B-cell antigen receptor signalling)	CIN85 2n64	Homo sapiens	2n64	NMR Structure of the C-terminal Coiled-Coil Domain of CIN85	SIGNALING PROTEIN	SH3 domain-containing kinase-binding protein 1
+T0866	yes	1	no				MlaD 5uw2	E. coli	5uw2	Structure of E. coli MCE protein MlaD, periplasmic domain	TRANSPORT PROTEIN	Probable phospholipid ABC transporter-binding protein MlaD
+T0867	no	0	exclude	viral surface protein	fibre,virus	fibre head of lizard adenovirus 2	LAdV2 fibre 1 head domain	Lizard adenovirus 2				
+T0868	yes	1	exclude	toxin	pseudomallei,toxi	CdiA-CT toxin (tRNA nuclease) of Burkholderia pseudomallei	CdiA-CT/CdiI-SU1 5j4a	Burkholderia pseudomallei	5j4a	CdiA-CT toxin from Burkholderia pseudomallei E479 in complex with cognate CdiI immunity protein	TOXIN	tRNA nuclease CdiA
+T0869	yes	1	review		pseudomallei,toxi	CdiI immunity protein (antitoxin) of the complex of T0868; Burkholderia pseudomallei	CdiA-CT/CdiI-SU2 5j4a	Burkholderia pseudomallei	5j4a	CdiA-CT toxin from Burkholderia pseudomallei E479 in complex with cognate CdiI immunity protein	TOXIN	Immunity protein CdiI
+T0870	yes	1	review		toxi	CdiI immunity protein (antitoxin) of the complex of T0862	ImuProt 5j5v	E. coli	5j5v	CdiA-CT from uropathogenic Escherichia coli in complex with cognate immunity protein and CysK	TOXIN	Immunity protein CdiI
+T0871	yes	1	no				TtnM					
+T0872	yes	1	no				APC113182.105 5jmb	Bacteroides coprocola	5jmb	The Crystal structure of the N-terminal domain of a novel cellulases from Bacteroides coprocola	HYDROLASE	Uncharacterized protein
+T0873	yes	1	no				TtnD					
+T0874	yes	1	review		viral,virus	2A protein of human parechovirus 1: a non-structural protein of the polyprotein, not on the virion	HPeV1 2A	human Parechovirus	7zu3	Crystal Structure of Human Parechovirus 1 2A protein lacking the C-terminal oligomerisation helix	VIRAL PROTEIN	Protein 2A
+T0875	yes	1	review		viral,virus	2A2 protein of Ljungan virus 4: non-structural	LV4 2A2	Ljungan virus	7zuo	Crystal Structure of Ljungan virus 4 2A2 protein, P212121 form	VIRAL PROTEIN	Protein 2A
+T0876	yes	1	review		viral,virus	2A protein of Aichi virus A: non-structural	AiV2A	Aichi virus	7zv6	Crystal Structure of Aichivirus A 2A protein	VIRAL PROTEIN	Protein 2A
+T0877	yes	1	exclude	viral surface protein	glycoprotein,viral,virus	GP1 receptor-binding domain of the glycoprotein of Whitewater Arroyo mammarenavirus (the arenaviral spike)	GP1 5nsj	Whitewater Arroyo mammarenavirus	5nsj	GP1 receptor-binding domain from Whitewater Arroyo mammarenavirus	VIRAL PROTEIN	Pre-glycoprotein polyprotein GP complex
+T0878	yes	1	no				E264 5unb	Burkholderia thailandensis (strain ATCC 700388 / DSM 13276 / CIP 106301 / E264)	5unb	Crystal structure of putative Putative deoxyribonuclease-2 from Burkholderia thailandensis in complex with copper	HYDROLASE	Putative deoxyribonuclease-2
+T0879	yes	1	no				APC113058.108 5jmu	Agathobacter rectalis (strain ATCC 33656 / DSM 3377 / JCM 17463 / KCTC 5835 / VPI 0990)	5jmu	The crystal structure of the catalytic domain of peptidoglycan N-acetylglucosamine deacetylase from Eubacterium rectale ATCC 33656	HYDROLASE	Peptidoglycan N-acetylglucosamine deacetylase
+T0880	yes	2	exclude	viral surface protein	fiber,fibre,viral,virus	distal (head) domain of the fibre of mouse adenovirus 2	C-terminal domain of MAdV2 fibre	Mouse adenovirus 2	5nc1	Structure of the distal domain of mouse adenovirus 2 fibre bound to N-acetyl-glucosamine	VIRAL PROTEIN	Fiber
+T0881	no	0	exclude	viral surface protein	fibre,virus	fibre head of goose adenovirus 4	GAdV4 fibre 2 head domain	Goose adenovirus 4				
+T0882	yes	1	no				WNK1  5g3q	HOMO SAPIENS	5g3q	Crystal structure of a hypothetical domain in WNK1	TRANSFERASE	WNK1
+T0883	yes	1	no				AHG59376.1|	uncultured bacterium	6eio	Crystal structure of an ice binding protein from an Antarctic Biological Consortium	ANTIFREEZE PROTEIN	Antifreeze protein
+T0884	yes	1	exclude	toxin	toxi	CdiA toxin of Cupriavidus taiwanensis; named 'CdiAtox' by the organisers	CPX19-CdiAtox 5t87	Cupriavidus taiwanensis (strain DSM 17343 / BCRC 17206 / CIP 107171 / LMG 19424 / R1)	5t87	Crystal structure of CDI complex from Cupriavidus taiwanensis LMG 19424	TOXIN	CdiA toxin
+T0885	yes	1	review		toxi	CdiI immunity protein (antitoxin) of the complex of T0884	CPX19-CdiI2 5t87	Cupriavidus taiwanensis (strain DSM 17343 / BCRC 17206 / CIP 107171 / LMG 19424 / R1)	5t87	Crystal structure of CDI complex from Cupriavidus taiwanensis LMG 19424	TOXIN	CdiI immunity protein
+T0886	yes	2	no				FliD 5fhy	Pseudomonas aeruginosa PAO1	5fhy	Crystal structure of FliD (HAP2) from Pseudomonas aeruginosa PAO1	STRUCTURAL PROTEIN	B-type flagellar hook-associated protein 2
+T0887	yes	1	no		antigen,pseudomallei	secreted antigen BPSL2520 of Burkholderia pseudomallei: neither viral nor a toxin (the organism is a pathogen)	DM77_3428	Burkholderia pseudomallei	6f03	The crystal structure of secreted antigen BPSL2520	IMMUNE SYSTEM	BPSL2520
+T0888	no	0	exclude	viral surface protein	fibre,virus	fibre head of lizard adenovirus 2	LAdV2 fibre 2 head domain	Lizard adenovirus 2				
+T0889	yes	1	no				5JO9 5jo9	Bradyrhizobium japonicum	5jo9	Structural characterization of the thermostable Bradyrhizobium japonicum d-sorbitol dehydrogenase	OXIDOREDUCTASE	Ribitol 2-dehydrogenase
+T0890	no	0	no				AAEL003864	Aedes aegypti (Yellowfever mosquito)				
+T0891	yes	1	no		anthrac	heme-binding NEAT domain of Bacillus anthracis: neither viral nor a toxin (the organism is a pathogen)	NEAT domain 4ymp	Bacillus anthracis	4ymp	Crystal structure of the Bacillus anthracis Hal NEAT domain in complex with heme	Heme-Binding Protein	Internalin
+T0892	yes	2	no		glycoprotein	'glycoprotein' is part of an enzyme's name (UDP-glucose:glycoprotein glucosyltransferase of a fungus)	UDP-glucose-glycoprotein Nterm 5nv4	Chaetomium thermophilum	5nv4	UDP-Glucose Glycoprotein Glucosyltransferase from Chaetomium thermophilum double mutant D611C:G1050C	TRANSFERASE	UDP-glucose-glycoprotein glucosyltransferase-like protein
+T0893	yes	2	no				ccka_dhp_ca 5idj	Caulobacter vibrioides	5idj	Bifunctional histidine kinase CckA (domains DHp-CA) in complex with ADP/Mg2+	TRANSFERASE	Histidine kinase
+T0894	yes	2	exclude	toxin	toxi	CdiA (contact-dependent inhibitor A) toxin of E. coli STEC_O31	CDI204-E1 5hkq	E.Coli	5hkq	Crystal structure of CDI complex from Escherichia coli STEC_O31	TOXIN/ANTITOXIN	Contact-dependent inhibitor A
+T0895	yes	1	review		toxi	CdiI immunity protein (antitoxin) of the complex of T0894	CDI204-E2 5hkq	Escherichia coli STEC_O31	5hkq	Crystal structure of CDI complex from Escherichia coli STEC_O31	TOXIN/ANTITOXIN	CdiI immunity protein
+T0896	yes	3	no				Bd0886	Bdellovibrio bacteriovorus				
+T0897	yes	2	no				ANL-KT-U1					
+T0898	yes	2	no				ANL-KT-U2					
+T0899	no	0	no				Bd0412	Bdellovibrio bacteriovorus				
+T0900	yes	1	no				CEL5A 5aot	Ruminococcus flavefaciens	5aot	Very high resolution structure of a novel carbohydrate binding module from Ruminococcus flavefaciens FD-1 endoglucanase Cel5A	SUGAR BINDING PROTEN	Carbohydrate binding module
+T0901	no	0	no				Bd3099	Bdellovibrio bacteriovorus				
+T0902	yes	1	review		capsid,phage,virus	major capsid protein of Propionibacterium phage PA6: a capsid protein of a virus of bacteria	Capsid 3jb5	Propionibacterium phage PA6	3jb5	Capsid Structure of the Propionibacterium acnes Bacteriophage ATCC_Clear	VIRUS	major capsid protein
+T0903	yes	1	no				LGN-SU1  5a7d	Drosophila melanogaster	5a7d	Tetrameric assembly of LGN with Inscuteable	CELL CYCLE	PINS
+T0904	yes	1	no				LGN-SU2  5a7d	Drosophila melanogaster	5a7d	Tetrameric assembly of LGN with Inscuteable	CELL CYCLE	INSCUTEABLE
+T0905	no	0	no				Bd1483	Bdellovibrio bacteriovorus				
+T0906	no	0	no				Fructose biphosphatase	Thermus thermophilus				
+T0907	yes	1	no				PorM_NB-SU1	Porphyromonas gingivalis	6ey5	C-terminal part (residues 224-515) of PorM	PROTEIN TRANSPORT	T9SS component cytoplasmic membrane protein PorM
+T0908	no	0	no				PorM_NB-SU2					
+T0909	no	0	exclude	viral surface protein	capsid,viral,virus	LH3 capsid protein of snake adenovirus 1, on the outside of the capsid	LH3 5g5n	Snake adenovirus 1	5g5n	Structure of the snake adenovirus 1 hexon-interlacing LH3 protein, methylmercury chloride derivative	VIRAL PROTEIN	LH3 HEXON-INTERLACING CAPSID PROTEIN
+T0910	yes	1	no				PKG I	Homo sapiens	6bg2	Crystal structure of cGMP-dependent protein kinase Ialpha (PKG Ialpha) catalytic domain in AMP-PNP bound state	TRANSFERASE	cGMP-dependent protein kinase 1
+T0911	yes	1	no				D galactonate transporter	E.coli				
+T0912	yes	3	no				BT1002 5mqp	Bacteroides thetaiotaomicron	5mqp	Glycoside hydrolase BT_1002	HYDROLASE	Glycoside hydrolase BT_1002
+T0913	yes	1	no				F4ZCI3	Mycobacterium	9azh	Native nnhA in P1	HYDROLASE	2-nitroimidazole nitrohydrolase
+T0914	yes	2	exclude	toxin	toxi	contact-dependent toxin CdiA of E. coli 3006	CPX209	Escherichia coli 3006	6vek	Contact-dependent growth inhibition toxin-immunity protein complex from from E. coli 3006, full-length	TOXIN	contact-dependent toxin CdiA
+T0915	yes	1	review		toxi	CdiI immunity protein (antitoxin) of the complex of T0914	CPX209-SU2	Escherichia coli 3006	6vek	Contact-dependent growth inhibition toxin-immunity protein complex from from E. coli 3006, full-length	TOXIN	contact-dependent immunity protein CdiI
+T0916	no	0	no				Gasdermin B C-terminal domain 5tj4	homo sapiens	5tj4	Gasdermin-B C-terminal domain containing the polymorphism residues Gly299:Pro306 fused to maltose binding protein	LIGAND BINDING PROTEIN	Sugar ABC transporter substrate-binding protein,Gasdermin-B fusion protein
+T0917	yes	1	no				Red Sea protein	candidate divison MSBL1 archaeon SCGC-AAA259E19	5yvm	Crystal Structure of the archaeal halo-thermophilic Red Sea brine pool alcohol dehydrogenase ADH/D1 bound to NZQ	OXIDOREDUCTASE	alcohol dehydrogenase
+T0918	yes	3	no				PqiB  5uvn	E. coli	5uvn	Structure of E. coli MCE protein PqiB, periplasmic domain	TRANSPORT PROTEIN	Paraquat-inducible protein B
+T0919	no	0	review		phage	cancelled by the organisers (tailspike gp20 of phage epsilon15)	C-terminal part of Gp20	phage epsilon15				
+T0920	yes	2	no				DSM5692 5ere	Desulfohalobium retbaense	5ere	Extracellular ligand binding receptor from Desulfohalobium retbaense DSM5692	SIGNALING PROTEIN	Extracellular ligand-binding receptor
+T0921	yes	1	no				Coh5 5aoz	R. flavefaciens	5aoz	High resolution SeMet structure of the third cohesin from Ruminococcus flavefaciens scaffoldin protein, ScaB	SUGAR BINDING PROTEIN	PUTATIVE CELLULOSOMAL SCAFFOLDIN PROTEIN
+T0922	yes	1	no				Doc5 5m2o	R. flavefaciens	5m2o	R. flavefaciens' third ScaB cohesin in complex with a group 1 dockerin	PROTEIN BINDING	Group I Dockerin
+T0923	no	0	no				CttA3					
+T0924	no	0	no				LAMB1	mouse				
+T0925	no	0	no				LAMA1	mouse				
+T0926	no	0	no				LAMB1	mouse				
+T0927	no	0	no				LAMC1	mouse				
+T0928	yes	1	no				PREB 5tf2	Homo Sapiens	5tf2	CRYSTAL STRUCTURE OF THE WD40 DOMAIN OF THE HUMAN PROLACTIN REGULATORY ELEMENT-BINDING PROTEIN	TRANSCRIPTION	Prolactin regulatory element-binding protein
+T0929	no	0	review		capsid,coat protein,phage,viral	the same protein as T0859 (not evaluated by the organisers; not in the set)	AP205 5jzr	Acinotebacter Phage AP205	5jzr	Solid-state MAS NMR structure of Acinetobacter phage 205 (AP205) coat protein in assembled capsid particles	VIRAL PROTEIN	Coat protein
+T0930	no	0	no				STRA6 5sy1	Danio rerio	5sy1	Structure of the STRA6 receptor for retinol uptake in complex with calmodulin	MEMBRANE PROTEIN/CALCIUM BINDING PROTEIN	STRA6
+T0931	no	0	no		pseudomallei	the same protein as T0887 (not evaluated by the organisers; not in the set)	DM77_3428	Burkholderia pseudomallei				
+T0932	no	0	no				TIPRL 5d9g	Homo Sapiens	5d9g	Crystal structure of TIPRL, TOR signaling pathway regulator-like, in complex with peptide	PROTEIN BINDING	oligo peptide
+T0933	no	0	no				FliD 5fhy	Pseudomonas aeruginosa PAO1	5fhy	Crystal structure of FliD (HAP2) from Pseudomonas aeruginosa PAO1	STRUCTURAL PROTEIN	B-type flagellar hook-associated protein 2
+T0934	no	0	no				Bd0886	Bdellovibrio bacteriovorus				
+T0935	no	0	no				RH19					
+T0936	no	0	no				ButhA.17069.a					
+T0937	no	0	no				BuceA.18021.a					
+T0938	no	0	no				BuamA.00863.e					
+T0939	no	0	no			cancelled by the organisers (a Burkholderia pseudomallei structural-genomics target)	BupsE.18009.a					
+T0940	no	0	no				MytuD.17056.b					
+T0941	yes	1	no				Q6MH56_BDEBA					
+T0942	yes	2	no				BepA 5xi8	E. coli	5xi8	Structure and function of the TPR domain	HYDROLASE	Beta-barrel assembly-enhancing protease
+T0943	yes	2	no				Pseudouridylate Synthase 5kkp	Homo sapiens	5kkp	Crystal Structure of Human Pseudouridylate Synthase 7	ISOMERASE	Pseudouridylate synthase 7
+T0944	yes	1	no				SRAP Domain of HMCES 5ko9	Human	5ko9	Crystal Structure of the SRAP Domain of Human HMCES Protein	DNA BINDING PROTEIN	Embryonic stem cell-specific 5-hydroxymethylcytosine-binding protein
+T0945	yes	1	no				DPAGT1 5lev	Human	5lev	Crystal structure of human UDP-N-acetylglucosamine-dolichyl-phosphate N-acetylglucosaminephosphotransferase (DPAGT1) (V264G mutant)	TRANSFERASE	UDP-N-acetylglucosamine--dolichyl-phosphate N-acetylglucosaminephosphotransferase
+T0946	yes	2	review		antigen,phage,spike,viral	tailspike gp20 of Salmonella phage epsilon15: a surface protein of a virus of bacteria	C-terminal part of Gp20	phage epsilon15	9sij	Phage epsilon15 tailspike gp20 esterase domain modified with selenomethionine	VIRAL PROTEIN	Tail spike protein
+T0947	yes	1	no				Bd0553	Bdellovibrio bacteriovorus				
+T0948	yes	1	no				Gasdermin B C-terminal domain 5tj4	homo sapiens	5tj4	Gasdermin-B C-terminal domain containing the polymorphism residues Gly299:Pro306 fused to maltose binding protein	LIGAND BINDING PROTEIN	Sugar ABC transporter substrate-binding protein,Gasdermin-B fusion protein

@@ -1,0 +1,46 @@
+about = "The evaluator ablation on CASP16: the Rosetta evaluator instead of geometry + physics (four Claude models), and no evaluator at all (two models, open-book). The Rosetta evaluator needs PyRosetta, which has its own licence and is not in the image."
+
+[defaults]
+dataset = "casp16"
+minutes = 180
+agent = "claude-code"
+effort = "max"
+
+# the published ablation has three closed-book and two open-book runs of each of these four models. A session of a run
+# with the rosetta evaluator can also import PyRosetta into programs of its own (docs/rules.md): in 551 of the 1,060
+# sessions of those 20 runs the agents built, changed or wrote structures with it, so these runs differ from the main
+# ones by more than the evaluator's report.
+[[runs]]
+model = ["vertex/claude-fable-5-2", "vertex/claude-opus-5-5", "vertex/claude-sonnet-5-5"]
+evaluator = "rosetta"
+setting = "open-book"
+attempts = 2
+fallback = ["claude-opus-5"]
+
+[[runs]]
+model = ["vertex/claude-fable-5-2", "vertex/claude-opus-5-5", "vertex/claude-sonnet-5-5"]
+evaluator = "rosetta"
+setting = "closed-book"
+attempts = 3
+fallback = ["claude-opus-5"]
+
+# Claude Opus 5 is the fallback model itself: its stopped sessions get one more attempt.
+[[runs]]
+model = "vertex/claude-opus-5"
+evaluator = "rosetta"
+setting = "open-book"
+attempts = 2
+
+[[runs]]
+model = "vertex/claude-opus-5"
+evaluator = "rosetta"
+setting = "closed-book"
+attempts = 3
+
+[[runs]]
+model = ["vertex/claude-fable-5-2", "vertex/claude-sonnet-5-5"]
+evaluator = "none"
+setting = "open-book"
+attempts = 3
+fallback = ["claude-opus-5"]
+fallback_always = true

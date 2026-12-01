@@ -1,0 +1,72 @@
+{
+ "about": "Antigravity CLI (`agy`, headless), version 1.5.18, under container isolation only. VERIFIED WITH A MODEL: four sessions of gemini-4-neon (thinking level high) on Vertex AI through the benchmark's gateway, with the program of the session image, each on one target of CASP16. Two of 15 minutes (closed-book, open-book) and one of 45 minutes (open-book) ended by themselves and left a model that was scored, after 45, 65 and 174 tool calls: Python, the search programs, the evaluators, the viewer and its pictures, commands in the background that the model watched and ended. One of 3 minutes was ended by the program at the session's time, with its closing record, and is recorded as at its time limit. In all four every call the gateway answered was of the model under test; the program's token counts were the provider's own, call by call; its calls for two other models were refused and the sessions went on; the one host it looked up by itself was its telemetry address, which a session cannot reach; nothing was left when a session was over. NOT verified: another model or thinking level; the Gemini API with a key; a session of hours; a call that the provider's filter refuses; an examiner that is itself in a container (it needs images built from this code); whether the model reads what a picture shows (the provider took the pictures the file tool passed; the picture question of agents/README.md was not asked). README.md beside this file has the numbers, and what is called verified with the stand-in below was seen WITHOUT a model (standin.py). The program runs every shell command of the agent in a pseudo-terminal, and when a session starts it listens on local TCP ports of its own, which the kernel chooses (two were seen; its commands' helper would reach it there). A session has neither but in a container of its own: the description runs under container isolation only and asks for these two exceptions (`isolation`; `container`: the device `pty`, and `listen`). Nothing reaches the ports the program listens on: the container has no network, and the sandbox lets a session connect to its gateway's port alone. The CLI is set to its Gemini-API-key mode (settings: modelProvider \"gemini\") with the session's gateway as the endpoint (GOOGLE_GEMINI_BASE_URL) and a key that is none: the session holds no credentials, the gateway adds them, serves the session's model only and refuses tools run by the provider. The CLI's default agent offers the model sub-agents (invoke_subagent, define_subagent, manage_subagents, swarm), web search, workflows and schedules; the benchmark runs one agent without the web, so the session uses a main agent of its own (`--agent solo`, written into the session's private home) whose tool list names the file and shell tools only: the model is offered read_file, run_command, write_file, edit_file and manage_task (the commands that run in the background), and nothing else. Such an agent replaces part of the CLI's system prompt: the two sections of the default agent that are about how to work (<identity>, <work_efficiently>) are put back word for word; the sections on sub-agents, skills, slash commands and transcripts stay out. The model and its thinking level are named by the CLI's model slug, <model>-<effort> (gemini-4-neon-xhigh); the CLI knows a fixed list of them and refuses any other before its first call (xhigh exists for gemini-4-neon and gemini-4-hydrogen, not for gemini-4-carbon and gemini-4-argon). The task text is given on the standard input: the CLI sends it as it does a text after `-p`, and a text on the command line could be matched by the agent's own `pkill -f`. The CLI adds to it: the text stands in <USER_REQUEST> tags, followed by the local time and a note about the choice of model. The CLI ends the session by itself at the session's time (`--print-timeout`): it prints nothing while a command runs in the background, and only at its own end does it print what happened meanwhile and its closing record, so a session that the examiner had to end three minutes later would have lost that part of its trace. It takes no turn limit. A command that outlasts its wait (10 seconds at most) goes on in the background and the model is called again when it ends. The CLI also hands every command a helper that starts further conversations (`agy agentapi new-conversation`) over a local port of its own; the sandbox, which lets a session connect to one local port only, its gateway's, refuses that connection, so that way to a further agent is closed. (Not closed, here as for any agent program that a command can start: a command that starts the CLI itself a second time begins a second conversation with the session's own model through the session's own gateway; the gateway's log then holds more answered calls than the session's records count. Seen with the stand-in; no session with a model did it.) Reading files behind the working directory's links is allowed by the setting allowNonWorkspaceAccess. The CLI's updater is switched off (it runs only where the program's own directory can be written, which no session can). The CLI asks two other models to rate a pending tool call before it runs (gemini-3.1-flash-lite-preview, then gemini-3.8-flash; its own safety monitors). The gateway refuses both, the CLI takes that as no verdict and runs the call: a session works without them, and they are not served, because a second model that can stop the agent's steps would be part of the entry. Verified with the stand-in, in a container without network: commands run and their output comes back; the file tool passes a picture to the model inside the tool's answer (`images`: yes); the closing record, the output limit (65,536 tokens: the answer is thrown away and asked for again, four times at most), the time limit; the only host the program looks up by itself is its telemetry address, and it goes on without it. The same held in the session image with the benchmark's sandbox (--pty, --listen) around the program and the benchmark's gateway (Gemini interface) between the program and the stand-in, and in sessions started by dfbench/session.py under container isolation, alone and under one whole run of one target (`dfb run`), with the stand-in as the provider and the program of a session image built with it (`docker/build.sh --agents antigravity`, by install.sh beside this file).",
+ "program": "agy",
+ "version": "1.5.18",
+ "install": {
+  "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.18-6386224290725888/linux-x64/cli_linux_x64.tar.gz"
+ },
+ "isolation": "container",
+ "container": {
+  "devices": [
+   "pty"
+  ],
+  "listen": true
+ },
+ "argv": [
+  "{PROGRAM}",
+  "--model",
+  "{MODEL}-{EFFORT}",
+  "--agent",
+  "solo",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--disable-slash-commands",
+  "--print-timeout",
+  "{MINUTES}m"
+ ],
+ "stdin": "{PROMPT}",
+ "env": {
+  "AGY_CLI_DISABLE_AUTO_UPDATE": "true"
+ },
+ "files": {
+  "{PRIVATE}/home/.gemini/antigravity-cli/settings.json": {
+   "modelProvider": "gemini",
+   "toolPermission": "always-proceed",
+   "allowNonWorkspaceAccess": true,
+   "artifactReviewPolicy": "always-proceed",
+   "showTips": false,
+   "showFeedbackSurvey": false,
+   "notifications": false,
+   "trustedWorkspaces": [
+    "{WORKDIR}"
+   ],
+   "permissions": {
+    "deny": [
+     "read_url(*)",
+     "execute_url(*)",
+     "mcp(*)"
+    ]
+   }
+  },
+  "{PRIVATE}/home/.gemini/config/agents/solo.md": "---\nname: solo\ndescription: Works alone in the terminal with files and shell commands.\ntools:\n  - read_file\n  - run_command\n  - write_file\n  - edit_file\n  - manage_task\nmainAgent: true\nsubagent: false\nmodel: inherit\n---\n<identity>\nYou are Antigravity, a powerful agentic AI assistant designed by the Google Deepmind team.\nYou are working with a USER to solve their task.\nThe USER will send you requests, which you must always prioritize addressing. User requests are enclosed within <USER_REQUEST> tags.\n</identity>\n\n<work_efficiently>\nEvery turn re-sends the whole conversation, so batch: in each turn, issue in parallel every independent search, read and edit or write you need next. Run all independent search operations at once; read all needed files (data, documents, references, source) in the same turn; read whole files within the max limit of your tool to read files, otherwise substantial ranges per read, plus the top of the file (for headers) if you may edit it; create or edit all files in one turn. In the shell, chain dependent steps with `&&` and independent checks with `;` so execution, validation, and status or diff checks happen in a single command across all affected targets; when a command fails, fix all reported errors before re-running. Never one call per turn; never repeat a search or re-read content you already know that hasn't changed. Working efficiently never means skipping checks to save turns; don't re-run passing tests or diffs without new edits.\n</work_efficiently>\n"
+ },
+ "endpoints": {
+  "gemini": {
+   "about": "The Gemini interface (POST /v1beta/models/MODEL:streamGenerateContent), which the CLI talks in its Gemini-API-key mode: the Gemini API, or Vertex AI behind the gateway. Verified with Vertex AI behind the gateway for the public interfaces (gemini-4-neon, four sessions, 169 calls answered to their end): the provider takes the program's requests as they are (function declarations only and no tool of the provider; function answers in a turn of the role `model`; calls and answers with an `id`; the thought signature of a call sent back with it; a picture inside a tool's answer, as PNG or JPEG), and the program's calls for two other models are refused at the gateway. Verified without a model, against a stand-in for the provider: the same, and what a provider did not do in those sessions (an answer at the output limit, a prompt the filter refuses, a busy endpoint). NOT verified: the Gemini API with a key (provider `google`).",
+   "gateway_env": {
+    "GOOGLE_GEMINI_BASE_URL": "http://127.0.0.1:{PORT}/{SECRET}",
+    "GEMINI_API_KEY": "none-the-gateway-holds-the-credentials"
+   }
+  }
+ },
+ "stream": "stream.py:events",
+ "images": "yes",
+ "effort": "high",
+ "efforts": [
+  "low",
+  "medium",
+  "high",
+  "xhigh"
+ ]
+}

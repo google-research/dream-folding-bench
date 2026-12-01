@@ -1,0 +1,1286 @@
+[
+ {
+  "unit": "T0863-D1",
+  "target": "T0863",
+  "classification": "FM",
+  "type": "All groups",
+  "release_date": "2016-05-04",
+  "description": "STRA6 5sy1",
+  "pdb": "5sy1",
+  "target_length": 670,
+  "ranges": [
+   [
+    26,
+    218
+   ]
+  ],
+  "domain_length": 193,
+  "n_ref_residues": 193,
+  "casp_published_NP": 193,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0863-D1.pdb"
+ },
+ {
+  "unit": "T0863-D2",
+  "target": "T0863",
+  "classification": "FM",
+  "type": "All groups",
+  "release_date": "2016-05-04",
+  "description": "STRA6 5sy1",
+  "pdb": "5sy1",
+  "target_length": 670,
+  "ranges": [
+   [
+    219,
+    574
+   ]
+  ],
+  "domain_length": 356,
+  "n_ref_residues": 356,
+  "casp_published_NP": 356,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0863-D2.pdb"
+ },
+ {
+  "unit": "T0864-D1",
+  "target": "T0864",
+  "classification": "FM",
+  "type": "All groups",
+  "release_date": "2016-05-05",
+  "description": "TIPRL 5d9g",
+  "pdb": "5d9g",
+  "target_length": 246,
+  "ranges": [
+   [
+    1,
+    246
+   ]
+  ],
+  "domain_length": 246,
+  "n_ref_residues": 246,
+  "casp_published_NP": 246,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0864-D1.pdb"
+ },
+ {
+  "unit": "T0865-D1",
+  "target": "T0865",
+  "classification": "TBM",
+  "type": "Server only",
+  "release_date": "2016-05-05",
+  "description": "CIN85 2n64",
+  "pdb": "2n64",
+  "target_length": 75,
+  "ranges": [
+   [
+    11,
+    72
+   ]
+  ],
+  "domain_length": 62,
+  "n_ref_residues": 62,
+  "casp_published_NP": 62,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0865-D1.pdb"
+ },
+ {
+  "unit": "T0866-D1",
+  "target": "T0866",
+  "classification": "FM",
+  "type": "All groups",
+  "release_date": "2016-05-06",
+  "description": "MlaD 5uw2",
+  "pdb": "5uw2",
+  "target_length": 183,
+  "ranges": [
+   [
+    38,
+    141
+   ]
+  ],
+  "domain_length": 104,
+  "n_ref_residues": 104,
+  "casp_published_NP": 104,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0866-D1.pdb"
+ },
+ {
+  "unit": "T0871-D1",
+  "target": "T0871",
+  "classification": "TBM",
+  "type": "Server only",
+  "release_date": "2016-05-10",
+  "description": "TtnM",
+  "pdb": null,
+  "target_length": 375,
+  "ranges": [
+   [
+    33,
+    143
+   ],
+   [
+    160,
+    305
+   ],
+   [
+    313,
+    374
+   ]
+  ],
+  "domain_length": 319,
+  "n_ref_residues": 319,
+  "casp_published_NP": 319,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0871-D1.pdb"
+ },
+ {
+  "unit": "T0872-D1",
+  "target": "T0872",
+  "classification": "TBM",
+  "type": "All groups",
+  "release_date": "2016-05-11",
+  "description": "APC113182.105 5jmb",
+  "pdb": "5jmb",
+  "target_length": 91,
+  "ranges": [
+   [
+    1,
+    88
+   ]
+  ],
+  "domain_length": 88,
+  "n_ref_residues": 88,
+  "casp_published_NP": 88,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0872-D1.pdb"
+ },
+ {
+  "unit": "T0873-D1",
+  "target": "T0873",
+  "classification": "TBM",
+  "type": "Server only",
+  "release_date": "2016-05-11",
+  "description": "TtnD",
+  "pdb": null,
+  "target_length": 501,
+  "ranges": [
+   [
+    16,
+    281
+   ],
+   [
+    306,
+    501
+   ]
+  ],
+  "domain_length": 462,
+  "n_ref_residues": 462,
+  "casp_published_NP": 462,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0873-D1.pdb"
+ },
+ {
+  "unit": "T0878-D1",
+  "target": "T0878",
+  "classification": "FM",
+  "type": "All groups",
+  "release_date": "2016-05-16",
+  "description": "E264 5unb",
+  "pdb": "5unb",
+  "target_length": 358,
+  "ranges": [
+   [
+    10,
+    356
+   ]
+  ],
+  "domain_length": 347,
+  "n_ref_residues": 347,
+  "casp_published_NP": 344,
+  "ref_seq_identity": 1.0,
+  "ref_source": "pdb_renumbered",
+  "ref_source_detail": "5unb chain A (SEQRES identity to target 1.000)"
+ },
+ {
+  "unit": "T0879-D1",
+  "target": "T0879",
+  "classification": "TBM",
+  "type": "Server only",
+  "release_date": "2016-05-16",
+  "description": "APC113058.108 5jmu",
+  "pdb": "5jmu",
+  "target_length": 223,
+  "ranges": [
+   [
+    4,
+    223
+   ]
+  ],
+  "domain_length": 220,
+  "n_ref_residues": 220,
+  "casp_published_NP": 220,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0879-D1.pdb"
+ },
+ {
+  "unit": "T0882-D1",
+  "target": "T0882",
+  "classification": "TBM",
+  "type": "All groups",
+  "release_date": "2016-05-18",
+  "description": "WNK1  5g3q",
+  "pdb": "5g3q",
+  "target_length": 89,
+  "ranges": [
+   [
+    5,
+    83
+   ]
+  ],
+  "domain_length": 79,
+  "n_ref_residues": 79,
+  "casp_published_NP": 79,
+  "ref_seq_identity": 1.0,
+  "ref_source": "pdb_renumbered",
+  "ref_source_detail": "5g3q chain B (SEQRES identity to target 1.000)"
+ },
+ {
+  "unit": "T0883-D1",
+  "target": "T0883",
+  "classification": "TBM",
+  "type": "Server only",
+  "release_date": "2016-05-18",
+  "description": "AHG59376.1|",
+  "pdb": "6eio",
+  "target_length": 237,
+  "ranges": [
+   [
+    15,
+    231
+   ]
+  ],
+  "domain_length": 217,
+  "n_ref_residues": 216,
+  "casp_published_NP": 217,
+  "ref_seq_identity": 1.0,
+  "ref_source": "pdb_seqsearch",
+  "ref_source_detail": "6eio chain A (found by sequence search; SEQRES identity to target 1.000; reproduces the organisers' scores, check_scorer.py)"
+ },
+ {
+  "unit": "T0886-D1",
+  "target": "T0886",
+  "classification": "FM",
+  "type": "All groups",
+  "release_date": "2016-05-20",
+  "description": "FliD 5fhy",
+  "pdb": "5fhy",
+  "target_length": 346,
+  "ranges": [
+   [
+    21,
+    44
+   ],
+   [
+    172,
+    216
+   ]
+  ],
+  "domain_length": 69,
+  "n_ref_residues": 69,
+  "casp_published_NP": 69,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0886-D1.pdb"
+ },
+ {
+  "unit": "T0886-D2",
+  "target": "T0886",
+  "classification": "FM",
+  "type": "All groups",
+  "release_date": "2016-05-20",
+  "description": "FliD 5fhy",
+  "pdb": "5fhy",
+  "target_length": 346,
+  "ranges": [
+   [
+    45,
+    171
+   ]
+  ],
+  "domain_length": 127,
+  "n_ref_residues": 127,
+  "casp_published_NP": 127,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0886-D2.pdb"
+ },
+ {
+  "unit": "T0887-D1",
+  "target": "T0887",
+  "classification": "FM/TBM",
+  "type": "All groups",
+  "release_date": "2016-05-20",
+  "description": "DM77_3428",
+  "pdb": "6f03",
+  "target_length": 178,
+  "ranges": [
+   [
+    16,
+    176
+   ]
+  ],
+  "domain_length": 161,
+  "n_ref_residues": 159,
+  "casp_published_NP": 161,
+  "ref_seq_identity": 1.0,
+  "ref_source": "pdb_seqsearch",
+  "ref_source_detail": "6f03 chain A (found by sequence search; SEQRES identity to target 1.000; reproduces the organisers' scores, check_scorer.py)"
+ },
+ {
+  "unit": "T0889-D1",
+  "target": "T0889",
+  "classification": "TBM",
+  "type": "Server only",
+  "release_date": "2016-05-23",
+  "description": "5JO9 5jo9",
+  "pdb": "5jo9",
+  "target_length": 242,
+  "ranges": [
+   [
+    4,
+    242
+   ]
+  ],
+  "domain_length": 239,
+  "n_ref_residues": 239,
+  "casp_published_NP": 239,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0889-D1.pdb"
+ },
+ {
+  "unit": "T0891-D1",
+  "target": "T0891",
+  "classification": "TBM",
+  "type": "Server only",
+  "release_date": "2016-05-24",
+  "description": "NEAT domain 4ymp",
+  "pdb": "4ymp",
+  "target_length": 130,
+  "ranges": [
+   [
+    12,
+    64
+   ],
+   [
+    72,
+    130
+   ]
+  ],
+  "domain_length": 112,
+  "n_ref_residues": 112,
+  "casp_published_NP": 112,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0891-D1.pdb"
+ },
+ {
+  "unit": "T0892-D1",
+  "target": "T0892",
+  "classification": "FM/TBM",
+  "type": "All groups",
+  "release_date": "2016-05-25",
+  "description": "UDP-glucose-glycoprotein Nterm 5nv4",
+  "pdb": "5nv4",
+  "target_length": 193,
+  "ranges": [
+   [
+    15,
+    83
+   ]
+  ],
+  "domain_length": 69,
+  "n_ref_residues": 69,
+  "casp_published_NP": 69,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0892-D1.pdb"
+ },
+ {
+  "unit": "T0892-D2",
+  "target": "T0892",
+  "classification": "FM",
+  "type": "All groups",
+  "release_date": "2016-05-25",
+  "description": "UDP-glucose-glycoprotein Nterm 5nv4",
+  "pdb": "5nv4",
+  "target_length": 193,
+  "ranges": [
+   [
+    84,
+    193
+   ]
+  ],
+  "domain_length": 110,
+  "n_ref_residues": 110,
+  "casp_published_NP": 110,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0892-D2.pdb"
+ },
+ {
+  "unit": "T0893-D1",
+  "target": "T0893",
+  "classification": "TBM",
+  "type": "Server only",
+  "release_date": "2016-05-25",
+  "description": "ccka_dhp_ca 5idj",
+  "pdb": "5idj",
+  "target_length": 242,
+  "ranges": [
+   [
+    1,
+    73
+   ]
+  ],
+  "domain_length": 73,
+  "n_ref_residues": 73,
+  "casp_published_NP": 73,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0893-D1.pdb"
+ },
+ {
+  "unit": "T0893-D2",
+  "target": "T0893",
+  "classification": "TBM",
+  "type": "Server only",
+  "release_date": "2016-05-25",
+  "description": "ccka_dhp_ca 5idj",
+  "pdb": "5idj",
+  "target_length": 242,
+  "ranges": [
+   [
+    74,
+    242
+   ]
+  ],
+  "domain_length": 169,
+  "n_ref_residues": 169,
+  "casp_published_NP": 169,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0893-D2.pdb"
+ },
+ {
+  "unit": "T0896-D1",
+  "target": "T0896",
+  "classification": "FM/TBM",
+  "type": "All groups",
+  "release_date": "2016-05-27",
+  "description": "Bd0886",
+  "pdb": null,
+  "target_length": 486,
+  "ranges": [
+   [
+    39,
+    124
+   ]
+  ],
+  "domain_length": 86,
+  "n_ref_residues": 86,
+  "casp_published_NP": 86,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0896-D1.pdb"
+ },
+ {
+  "unit": "T0896-D2",
+  "target": "T0896",
+  "classification": "FM/TBM",
+  "type": "All groups",
+  "release_date": "2016-05-27",
+  "description": "Bd0886",
+  "pdb": null,
+  "target_length": 486,
+  "ranges": [
+   [
+    125,
+    325
+   ]
+  ],
+  "domain_length": 201,
+  "n_ref_residues": 200,
+  "casp_published_NP": 200,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0896-D2.pdb"
+ },
+ {
+  "unit": "T0896-D3",
+  "target": "T0896",
+  "classification": "FM",
+  "type": "All groups",
+  "release_date": "2016-05-27",
+  "description": "Bd0886",
+  "pdb": null,
+  "target_length": 486,
+  "ranges": [
+   [
+    326,
+    486
+   ]
+  ],
+  "domain_length": 161,
+  "n_ref_residues": 161,
+  "casp_published_NP": 161,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0896-D3.pdb"
+ },
+ {
+  "unit": "T0897-D1",
+  "target": "T0897",
+  "classification": "FM",
+  "type": "All groups",
+  "release_date": "2016-05-30",
+  "description": "ANL-KT-U1",
+  "pdb": null,
+  "target_length": 285,
+  "ranges": [
+   [
+    24,
+    161
+   ]
+  ],
+  "domain_length": 138,
+  "n_ref_residues": 138,
+  "casp_published_NP": 138,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0897-D1.pdb"
+ },
+ {
+  "unit": "T0897-D2",
+  "target": "T0897",
+  "classification": "FM",
+  "type": "All groups",
+  "release_date": "2016-05-30",
+  "description": "ANL-KT-U1",
+  "pdb": null,
+  "target_length": 285,
+  "ranges": [
+   [
+    162,
+    285
+   ]
+  ],
+  "domain_length": 124,
+  "n_ref_residues": 124,
+  "casp_published_NP": 124,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0897-D2.pdb"
+ },
+ {
+  "unit": "T0898-D1",
+  "target": "T0898",
+  "classification": "FM",
+  "type": "All groups",
+  "release_date": "2016-05-30",
+  "description": "ANL-KT-U2",
+  "pdb": null,
+  "target_length": 169,
+  "ranges": [
+   [
+    4,
+    109
+   ]
+  ],
+  "domain_length": 106,
+  "n_ref_residues": 106,
+  "casp_published_NP": 106,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0898-D1.pdb"
+ },
+ {
+  "unit": "T0898-D2",
+  "target": "T0898",
+  "classification": "FM/TBM",
+  "type": "All groups",
+  "release_date": "2016-05-30",
+  "description": "ANL-KT-U2",
+  "pdb": null,
+  "target_length": 169,
+  "ranges": [
+   [
+    110,
+    164
+   ]
+  ],
+  "domain_length": 55,
+  "n_ref_residues": 55,
+  "casp_published_NP": 55,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0898-D2.pdb"
+ },
+ {
+  "unit": "T0900-D1",
+  "target": "T0900",
+  "classification": "FM",
+  "type": "All groups",
+  "release_date": "2016-05-31",
+  "description": "CEL5A 5aot",
+  "pdb": "5aot",
+  "target_length": 106,
+  "ranges": [
+   [
+    5,
+    106
+   ]
+  ],
+  "domain_length": 102,
+  "n_ref_residues": 102,
+  "casp_published_NP": 102,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0900-D1.pdb"
+ },
+ {
+  "unit": "T0903-D1",
+  "target": "T0903",
+  "classification": "TBM",
+  "type": "Server only",
+  "release_date": "2016-06-02",
+  "description": "LGN-SU1  5a7d",
+  "pdb": "5a7d",
+  "target_length": 382,
+  "ranges": [
+   [
+    15,
+    155
+   ],
+   [
+    168,
+    350
+   ]
+  ],
+  "domain_length": 324,
+  "n_ref_residues": 324,
+  "casp_published_NP": 324,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0903-D1.pdb"
+ },
+ {
+  "unit": "T0904-D1",
+  "target": "T0904",
+  "classification": "FM",
+  "type": "All groups",
+  "release_date": "2016-06-02",
+  "description": "LGN-SU2  5a7d",
+  "pdb": "5a7d",
+  "target_length": 341,
+  "ranges": [
+   [
+    61,
+    311
+   ]
+  ],
+  "domain_length": 251,
+  "n_ref_residues": 251,
+  "casp_published_NP": 251,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0904-D1.pdb"
+ },
+ {
+  "unit": "T0907-D3",
+  "target": "T0907",
+  "classification": "FM",
+  "type": "All groups",
+  "release_date": "2016-06-06",
+  "description": "PorM_NB-SU1",
+  "pdb": "6ey5",
+  "target_length": 315,
+  "ranges": [
+   [
+    199,
+    315
+   ]
+  ],
+  "domain_length": 117,
+  "n_ref_residues": 117,
+  "casp_published_NP": 117,
+  "ref_seq_identity": 1.0,
+  "ref_source": "pdb_seqsearch",
+  "ref_source_detail": "6ey5 chain A (found by sequence search; SEQRES identity to target 0.997; reproduces the organisers' scores, check_scorer.py)"
+ },
+ {
+  "unit": "T0910-D1",
+  "target": "T0910",
+  "classification": "TBM",
+  "type": "Server only",
+  "release_date": "2016-06-07",
+  "description": "PKG I",
+  "pdb": "6bg2",
+  "target_length": 345,
+  "ranges": [
+   [
+    29,
+    345
+   ]
+  ],
+  "domain_length": 317,
+  "n_ref_residues": 317,
+  "casp_published_NP": 317,
+  "ref_seq_identity": 1.0,
+  "ref_source": "pdb_seqsearch",
+  "ref_source_detail": "6bg2 chain C (found by sequence search; SEQRES identity to target 1.000; reproduces the organisers' scores, check_scorer.py)"
+ },
+ {
+  "unit": "T0911-D1",
+  "target": "T0911",
+  "classification": "TBM",
+  "type": "All groups",
+  "release_date": "2016-06-08",
+  "description": "D galactonate transporter",
+  "pdb": null,
+  "target_length": 445,
+  "ranges": [
+   [
+    27,
+    443
+   ]
+  ],
+  "domain_length": 417,
+  "n_ref_residues": 408,
+  "casp_published_NP": 408,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0911-D1.pdb"
+ },
+ {
+  "unit": "T0912-D1",
+  "target": "T0912",
+  "classification": "TBM",
+  "type": "All groups",
+  "release_date": "2016-06-09",
+  "description": "BT1002 5mqp",
+  "pdb": "5mqp",
+  "target_length": 624,
+  "ranges": [
+   [
+    24,
+    113
+   ],
+   [
+    299,
+    622
+   ]
+  ],
+  "domain_length": 414,
+  "n_ref_residues": 414,
+  "casp_published_NP": 414,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0912-D1.pdb"
+ },
+ {
+  "unit": "T0912-D2",
+  "target": "T0912",
+  "classification": "FM/TBM",
+  "type": "All groups",
+  "release_date": "2016-06-09",
+  "description": "BT1002 5mqp",
+  "pdb": "5mqp",
+  "target_length": 624,
+  "ranges": [
+   [
+    114,
+    154
+   ],
+   [
+    258,
+    299
+   ]
+  ],
+  "domain_length": 83,
+  "n_ref_residues": 83,
+  "casp_published_NP": 83,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0912-D2.pdb"
+ },
+ {
+  "unit": "T0912-D3",
+  "target": "T0912",
+  "classification": "FM",
+  "type": "All groups",
+  "release_date": "2016-06-09",
+  "description": "BT1002 5mqp",
+  "pdb": "5mqp",
+  "target_length": 624,
+  "ranges": [
+   [
+    155,
+    257
+   ]
+  ],
+  "domain_length": 103,
+  "n_ref_residues": 103,
+  "casp_published_NP": 103,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0912-D3.pdb"
+ },
+ {
+  "unit": "T0913-D1",
+  "target": "T0913",
+  "classification": "TBM",
+  "type": "All groups",
+  "release_date": "2016-06-10",
+  "description": "F4ZCI3",
+  "pdb": "9azh",
+  "target_length": 386,
+  "ranges": [
+   [
+    49,
+    386
+   ]
+  ],
+  "domain_length": 338,
+  "n_ref_residues": 338,
+  "casp_published_NP": 338,
+  "ref_seq_identity": 0.997,
+  "ref_source": "pdb_seqsearch",
+  "ref_source_detail": "9azh chain A (found by sequence search; SEQRES identity to target 0.992; reproduces the organisers' scores, check_scorer.py)"
+ },
+ {
+  "unit": "T0917-D1",
+  "target": "T0917",
+  "classification": "TBM",
+  "type": "Server only",
+  "release_date": "2016-06-14",
+  "description": "Red Sea protein",
+  "pdb": "5yvm",
+  "target_length": 409,
+  "ranges": [
+   [
+    19,
+    409
+   ]
+  ],
+  "domain_length": 391,
+  "n_ref_residues": 391,
+  "casp_published_NP": 391,
+  "ref_seq_identity": 1.0,
+  "ref_source": "pdb_seqsearch",
+  "ref_source_detail": "5yvm chain A (found by sequence search; SEQRES identity to target 1.000; reproduces the organisers' scores, check_scorer.py)"
+ },
+ {
+  "unit": "T0918-D1",
+  "target": "T0918",
+  "classification": "FM",
+  "type": "All groups",
+  "release_date": "2016-06-15",
+  "description": "PqiB  5uvn",
+  "pdb": "5uvn",
+  "target_length": 546,
+  "ranges": [
+   [
+    42,
+    149
+   ]
+  ],
+  "domain_length": 108,
+  "n_ref_residues": 108,
+  "casp_published_NP": 108,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0918-D1.pdb"
+ },
+ {
+  "unit": "T0918-D2",
+  "target": "T0918",
+  "classification": "FM",
+  "type": "All groups",
+  "release_date": "2016-06-15",
+  "description": "PqiB  5uvn",
+  "pdb": "5uvn",
+  "target_length": 546,
+  "ranges": [
+   [
+    150,
+    272
+   ]
+  ],
+  "domain_length": 123,
+  "n_ref_residues": 123,
+  "casp_published_NP": 123,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0918-D2.pdb"
+ },
+ {
+  "unit": "T0918-D3",
+  "target": "T0918",
+  "classification": "FM",
+  "type": "All groups",
+  "release_date": "2016-06-15",
+  "description": "PqiB  5uvn",
+  "pdb": "5uvn",
+  "target_length": 546,
+  "ranges": [
+   [
+    273,
+    411
+   ]
+  ],
+  "domain_length": 139,
+  "n_ref_residues": 118,
+  "casp_published_NP": 118,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0918-D3.pdb"
+ },
+ {
+  "unit": "T0920-D1",
+  "target": "T0920",
+  "classification": "TBM",
+  "type": "Server only",
+  "release_date": "2016-06-17",
+  "description": "DSM5692 5ere",
+  "pdb": "5ere",
+  "target_length": 568,
+  "ranges": [
+   [
+    1,
+    321
+   ]
+  ],
+  "domain_length": 321,
+  "n_ref_residues": 321,
+  "casp_published_NP": 321,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0920-D1.pdb"
+ },
+ {
+  "unit": "T0920-D2",
+  "target": "T0920",
+  "classification": "TBM",
+  "type": "Server only",
+  "release_date": "2016-06-17",
+  "description": "DSM5692 5ere",
+  "pdb": "5ere",
+  "target_length": 568,
+  "ranges": [
+   [
+    322,
+    562
+   ]
+  ],
+  "domain_length": 241,
+  "n_ref_residues": 219,
+  "casp_published_NP": 219,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0920-D2.pdb"
+ },
+ {
+  "unit": "T0921-D1",
+  "target": "T0921",
+  "classification": "TBM",
+  "type": "Server only",
+  "release_date": "2016-06-20",
+  "description": "Coh5 5aoz",
+  "pdb": "5aoz",
+  "target_length": 149,
+  "ranges": [
+   [
+    5,
+    142
+   ]
+  ],
+  "domain_length": 138,
+  "n_ref_residues": 138,
+  "casp_published_NP": 138,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0921-D1.pdb"
+ },
+ {
+  "unit": "T0922-D1",
+  "target": "T0922",
+  "classification": "TBM",
+  "type": "Server only",
+  "release_date": "2016-06-20",
+  "description": "Doc5 5m2o",
+  "pdb": "5m2o",
+  "target_length": 96,
+  "ranges": [
+   [
+    23,
+    96
+   ]
+  ],
+  "domain_length": 74,
+  "n_ref_residues": 74,
+  "casp_published_NP": 74,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0922-D1.pdb"
+ },
+ {
+  "unit": "T0928-D1",
+  "target": "T0928",
+  "classification": "TBM",
+  "type": "Server only",
+  "release_date": "2016-06-24",
+  "description": "PREB 5tf2",
+  "pdb": "5tf2",
+  "target_length": 388,
+  "ranges": [
+   [
+    6,
+    98
+   ],
+   [
+    137,
+    386
+   ]
+  ],
+  "domain_length": 343,
+  "n_ref_residues": 341,
+  "casp_published_NP": 341,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0928-D1.pdb"
+ },
+ {
+  "unit": "T0941-D1",
+  "target": "T0941",
+  "classification": "FM",
+  "type": "All groups",
+  "release_date": "2016-07-05",
+  "description": "Q6MH56_BDEBA",
+  "pdb": null,
+  "target_length": 470,
+  "ranges": [
+   [
+    124,
+    242
+   ],
+   [
+    247,
+    468
+   ]
+  ],
+  "domain_length": 341,
+  "n_ref_residues": 341,
+  "casp_published_NP": 341,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0941-D1.pdb"
+ },
+ {
+  "unit": "T0942-D1",
+  "target": "T0942",
+  "classification": "TBM",
+  "type": "All groups",
+  "release_date": "2016-07-06",
+  "description": "BepA 5xi8",
+  "pdb": "5xi8",
+  "target_length": 487,
+  "ranges": [
+   [
+    47,
+    269
+   ]
+  ],
+  "domain_length": 223,
+  "n_ref_residues": 173,
+  "casp_published_NP": 173,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0942-D1.pdb"
+ },
+ {
+  "unit": "T0942-D2",
+  "target": "T0942",
+  "classification": "TBM",
+  "type": "All groups",
+  "release_date": "2016-07-06",
+  "description": "BepA 5xi8",
+  "pdb": "5xi8",
+  "target_length": 487,
+  "ranges": [
+   [
+    270,
+    483
+   ]
+  ],
+  "domain_length": 214,
+  "n_ref_residues": 214,
+  "casp_published_NP": 214,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0942-D2.pdb"
+ },
+ {
+  "unit": "T0943-D1",
+  "target": "T0943",
+  "classification": "FM/TBM",
+  "type": "Server only",
+  "release_date": "2016-07-07",
+  "description": "Pseudouridylate Synthase 5kkp",
+  "pdb": "5kkp",
+  "target_length": 563,
+  "ranges": [
+   [
+    65,
+    137
+   ]
+  ],
+  "domain_length": 73,
+  "n_ref_residues": 62,
+  "casp_published_NP": 62,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0943-D1.pdb"
+ },
+ {
+  "unit": "T0943-D2",
+  "target": "T0943",
+  "classification": "TBM",
+  "type": "Server only",
+  "release_date": "2016-07-07",
+  "description": "Pseudouridylate Synthase 5kkp",
+  "pdb": "5kkp",
+  "target_length": 563,
+  "ranges": [
+   [
+    10,
+    60
+   ],
+   [
+    152,
+    551
+   ]
+  ],
+  "domain_length": 451,
+  "n_ref_residues": 447,
+  "casp_published_NP": 447,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0943-D2.pdb"
+ },
+ {
+  "unit": "T0944-D1",
+  "target": "T0944",
+  "classification": "TBM",
+  "type": "All groups",
+  "release_date": "2016-07-07",
+  "description": "SRAP Domain of HMCES 5ko9",
+  "pdb": "5ko9",
+  "target_length": 277,
+  "ranges": [
+   [
+    2,
+    147
+   ],
+   [
+    165,
+    271
+   ]
+  ],
+  "domain_length": 253,
+  "n_ref_residues": 253,
+  "casp_published_NP": 253,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0944-D1.pdb"
+ },
+ {
+  "unit": "T0945-D1",
+  "target": "T0945",
+  "classification": "FM/TBM",
+  "type": "All groups",
+  "release_date": "2016-07-08",
+  "description": "DPAGT1 5lev",
+  "pdb": "5lev",
+  "target_length": 409,
+  "ranges": [
+   [
+    9,
+    404
+   ]
+  ],
+  "domain_length": 396,
+  "n_ref_residues": 375,
+  "casp_published_NP": 375,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0945-D1.pdb"
+ },
+ {
+  "unit": "T0947-D1",
+  "target": "T0947",
+  "classification": "TBM",
+  "type": "All groups",
+  "release_date": "2016-07-12",
+  "description": "Bd0553",
+  "pdb": null,
+  "target_length": 220,
+  "ranges": [
+   [
+    42,
+    216
+   ]
+  ],
+  "domain_length": 175,
+  "n_ref_residues": 175,
+  "casp_published_NP": 175,
+  "ref_seq_identity": 1.0,
+  "ref_source": "casp_domain",
+  "ref_source_detail": "T0947-D1.pdb"
+ },
+ {
+  "unit": "T0948-D1",
+  "target": "T0948",
+  "classification": "TBM",
+  "type": "All groups",
+  "release_date": "2016-07-12",
+  "description": "Gasdermin B C-terminal domain 5tj4",
+  "pdb": "5tj4",
+  "target_length": 166,
+  "ranges": [
+   [
+    1,
+    125
+   ],
+   [
+    138,
+    161
+   ]
+  ],
+  "domain_length": 149,
+  "n_ref_residues": 149,
+  "casp_published_NP": 149,
+  "ref_seq_identity": 0.9866,
+  "ref_source": "pdb_renumbered",
+  "ref_source_detail": "5tj4 chain C (SEQRES identity to target 0.988)"
+ }
+]

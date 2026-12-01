@@ -1,0 +1,48 @@
+{
+ "about": "mini: the benchmark's own minimal agent, for any model behind an OpenAI-compatible or an Anthropic-compatible endpoint, where no vendor's program exists or none is wanted. One file of standard-library Python (mini.py, beside this description) that runs inside the session: a plain loop in which the model has ONE tool, a shell command with a time limit (10 minutes if the model names none, 30 at most), and gets back the text the command printed, cut to 30000 characters. No web tool, no sub-agents, no memory, no pictures; the model's commands are not given the address of the model. The task text comes on standard input. The run's effort is sent as the interface's own parameter (`reasoning_effort`, or `output_config.effort` with adaptive thinking); a level the endpoint refuses is replaced by the nearest it may know (max, then xhigh, then high; none, then minimal, then low), so `max` stands for the highest level an endpoint takes, and the trace says what was sent. A conversation that grows too long is cut: the oldest outputs first, then the oldest steps. Calls that fail for a while are made again for up to 30 minutes. README.md beside this file says all of it in full. Tested with claude-fable-5-2 (Anthropic interface) and gemini-4-neon (OpenAI chat interface) on Vertex AI behind the gateway: one eight-minute session each through `dfb run`, and the cuts of the conversation, refused efforts and a cut-off answer in short sessions made for the purpose; not tested with any other provider or model, and not in a session of hours.",
+ "program": "{AGENT_DIR}/mini.py",
+ "version": "1.0",
+ "argv": [
+  "{PROGRAM}",
+  "--api",
+  "{API}",
+  "--model",
+  "{MODEL}",
+  "--effort",
+  "{EFFORT}"
+ ],
+ "stdin": "{PROMPT}",
+ "pass_env": [
+  "MINI_EXTRA_BODY",
+  "MINI_CONTEXT_TOKENS",
+  "MINI_MAX_TOKENS"
+ ],
+ "endpoints": {
+  "openai-chat": {
+   "about": "OpenAI chat completions with tools (POST /v1/chat/completions; no streaming). The key is a placeholder: the gateway holds the real one.",
+   "gateway_env": {
+    "MINI_BASE_URL": "http://127.0.0.1:{PORT}/{SECRET}",
+    "MINI_API_KEY": "none-the-gateway-holds-the-credentials"
+   }
+  },
+  "anthropic": {
+   "about": "The Anthropic Messages interface with tools (POST /v1/messages; no streaming). The key is a placeholder: the gateway holds the real one.",
+   "gateway_env": {
+    "MINI_BASE_URL": "http://127.0.0.1:{PORT}/{SECRET}",
+    "MINI_API_KEY": "none-the-gateway-holds-the-credentials"
+   }
+  }
+ },
+ "stream": "parse.py:events",
+ "images": "no",
+ "effort": "max",
+ "efforts": [
+  "none",
+  "minimal",
+  "low",
+  "medium",
+  "high",
+  "xhigh",
+  "max"
+ ]
+}

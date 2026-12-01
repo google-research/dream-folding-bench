@@ -1,0 +1,55 @@
+{
+ "about": "OpenAI Codex CLI (`codex exec`) on a ChatGPT login. The session holds no credential: the CLI is given a model provider of its own whose address is the session's gateway (dfbench/sandbox/gateway_chatgpt.py) and a key that is none; the gateway adds the login's authorization, forwards the model call and the model catalog to the backend the CLI itself uses, serves the session's model only and refuses every tool run by the provider. In the settings file written into the session: web search off, apps (connectors), plugins, tool and skill suggestions, memories, goals (with which the CLI would go on by itself after the agent's last message, against what the task text says), image generation and the sub-agent tools off, the bundled skills off, no update check, no metrics; commands run in a plain shell, not a login shell (the session's PATH is the one the benchmark sets); requests are not compressed (the gateway reads them) and go over HTTP, not the WebSocket transport; context compaction is the backend's (as with the built-in provider). The benchmark's own sandbox encloses the session, so the CLI's sandbox and approvals are off. Effort is the model's reasoning effort; `ultra` is left out because it adds delegation to sub-agents, which no harness of the benchmark has. Tested with Codex CLI 0.172.0 and gpt-6.2-sol.",
+ "program": "codex",
+ "version": "0.172.0",
+ "install": {
+  "npm": "@openai/codex"
+ },
+ "argv": [
+  "{PROGRAM}",
+  "exec",
+  "--model",
+  "{MODEL}",
+  "--json",
+  "--skip-git-repo-check",
+  "--dangerously-bypass-approvals-and-sandbox",
+  "{PROMPT}"
+ ],
+ "env": {
+  "CODEX_HOME": "{PRIVATE}/cfg"
+ },
+ "providers": [
+  "chatgpt",
+  "openai"
+ ],
+ "endpoints": {
+  "chatgpt": {
+   "about": "A ChatGPT login (`codex login` on the machine that starts the run). Tested: every GPT result published with the benchmark.",
+   "gateway_env": {
+    "BENCH_GATEWAY_KEY": "none-the-gateway-holds-the-credentials"
+   },
+   "files": {
+    "{PRIVATE}/cfg/config.toml": "# Written by the benchmark for one session (agents/codex/agent.json). The session holds no login: its model provider is the\n# session's gateway on this machine, which adds the authorization and serves this model only.\nmodel_provider = \"bench\"\nmodel_reasoning_effort = \"{EFFORT}\"\nweb_search = \"disabled\"\ncheck_for_update_on_startup = false\nallow_login_shell = false\n\n[model_providers.bench]\nname = \"benchmark gateway\"\nbase_url = \"http://127.0.0.1:{PORT}/{SECRET}\"\nmodel_catalog_url = \"http://127.0.0.1:{PORT}/{SECRET}/models\"\nwire_api = \"responses\"\nenv_key = \"BENCH_GATEWAY_KEY\"\nsupports_websockets = false\nstream_idle_timeout_ms = 900000\n\n[model_providers.bench.capabilities]\nremote_compaction = \"v2\"\n\n[analytics]\nenabled = false\n\n[otel]\nmetrics_exporter = \"none\"\n\n[features]\napps = false\nplugins = false\nremote_plugin = false\nplugin_sharing = false\ntool_suggest = false\nskill_search = false\nmemories = false\ngoals = false\nimage_generation = false\nenable_request_compression = false\n\n[agents]\nenabled = false\n\n[skills.bundled]\nenabled = false\n"
+   }
+  },
+  "openai-responses": {
+   "about": "The OpenAI API with a key, through the Responses interface: the same settings file with the provider's own catalog and compaction. NOT TESTED (no key was at hand); check that the model is offered no web tool before relying on it.",
+   "gateway_env": {
+    "BENCH_GATEWAY_KEY": "none-the-gateway-holds-the-credentials"
+   },
+   "files": {
+    "{PRIVATE}/cfg/config.toml": "# Written by the benchmark for one session (agents/codex/agent.json). The session holds no login: its model provider is the\n# session's gateway on this machine, which adds the authorization and serves this model only.\nmodel_provider = \"bench\"\nmodel_reasoning_effort = \"{EFFORT}\"\nweb_search = \"disabled\"\ncheck_for_update_on_startup = false\nallow_login_shell = false\n\n[model_providers.bench]\nname = \"benchmark gateway\"\nbase_url = \"http://127.0.0.1:{PORT}/{SECRET}/v1\"\nwire_api = \"responses\"\nenv_key = \"BENCH_GATEWAY_KEY\"\nsupports_websockets = false\nstream_idle_timeout_ms = 900000\n\n[analytics]\nenabled = false\n\n[otel]\nmetrics_exporter = \"none\"\n\n[features]\napps = false\nplugins = false\nremote_plugin = false\nplugin_sharing = false\ntool_suggest = false\nskill_search = false\nmemories = false\ngoals = false\nimage_generation = false\nenable_request_compression = false\n\n[agents]\nenabled = false\n\n[skills.bundled]\nenabled = false\n"
+   }
+  }
+ },
+ "stream": "codex",
+ "images": "yes",
+ "effort": "max",
+ "efforts": [
+  "low",
+  "medium",
+  "high",
+  "xhigh",
+  "max"
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "about": "Probe of an image (docker/check_image.sh): the Claude Code program starts inside a session's sandbox and prints its version. No model is called.",
+ "program": "claude",
+ "argv": ["{PROGRAM}", "--version"],
+ "env": {"CLAUDE_CONFIG_DIR": "{PRIVATE}/cfg", "CLAUDE_CODE_TMPDIR": "{PRIVATE}/tmp", "DISABLE_AUTOUPDATER": "1", "DISABLE_TELEMETRY": "1", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"},
+ "endpoints": {"none": {}},
+ "stream": "text",
+ "images": "no"
+}

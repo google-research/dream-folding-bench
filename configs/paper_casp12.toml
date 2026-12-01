@@ -1,0 +1,33 @@
+about = "CASP12 (2016), the last assessment before AlphaFold, with the structure and sequence data of 2016: 41 targets, 56 units, open-book, 3 hours and 10 hours a session."
+
+[defaults]
+dataset = "casp12"
+setting = "open-book"
+evaluator = "geometry,physics"
+
+[[runs]]
+agent = "claude-code"
+model = "vertex/claude-fable-5-2"
+effort = "max"
+minutes = 180
+fallback = ["claude-opus-5"]
+fallback_always = true
+
+[[runs]]
+agent = "claude-code"
+model = "vertex/claude-fable-5-2"
+effort = "max"
+minutes = 600
+turns = 1500                     # a session of ten hours needs more turns than the 400 of a three-hour session
+fallback = ["claude-opus-5"]
+fallback_always = true
+
+# The published runs of this model were made in two parts on two machines, at most 24 sessions at a time on each: every
+# session started in the first minutes. On one machine that is 41 sessions at a time (it needs the cores).
+[[runs]]
+agent = "gemini-cli"
+model = "vertex/gemini-4-neon"
+effort = "XHIGH"
+minutes = [180, 600]
+n_concurrent = 41
+start_gap = 30

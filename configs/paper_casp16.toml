@@ -1,0 +1,46 @@
+about = "The main results on CASP16: 12 models, 3 agent programs, open-book and closed-book, 3 runs each (72 runs of 53 sessions)."
+
+[defaults]
+dataset = "casp16"
+minutes = 180
+evaluator = "geometry,physics"
+setting = ["open-book", "closed-book"]
+attempts = 3
+
+# Claude models in Claude Code, maximum effort. A session that a safeguard stopped is run again with the program's own
+# fallback model served (docs/rules.md).
+[[runs]]
+agent = "claude-code"
+model = ["vertex/claude-fable-5-2", "vertex/claude-opus-5-5", "vertex/claude-sonnet-5-5", "vertex/claude-fable-5-1"]
+effort = "max"
+fallback = ["claude-opus-5"]
+
+# Claude Opus 5 is the fallback model itself: its stopped sessions get one more attempt.
+[[runs]]
+agent = "claude-code"
+model = "vertex/claude-opus-5"
+effort = "max"
+
+# Gemini models in Gemini CLI, at the highest thinking level each has. 24 sessions at a time, 30 seconds apart.
+[[runs]]
+agent = "gemini-cli"
+model = ["vertex/gemini-4-neon", "vertex/gemini-4-hydrogen"]
+effort = "XHIGH"
+n_concurrent = 24
+start_gap = 30
+
+[[runs]]
+agent = "gemini-cli"
+model = ["vertex/gemini-4-argon", "vertex/gemini-4-carbon", "vertex/gemini-3.8-flash", "vertex/gemini-3.1-pro-preview"]
+effort = "HIGH"
+n_concurrent = 24
+start_gap = 30
+
+# GPT-6.2 Sol in Codex CLI on a ChatGPT login, maximum effort ("ultra" adds delegation to sub-agents and is not used).
+# Of the six published runs three had 8 sessions at a time, 30 seconds apart, and three 14 at a time, 20 seconds apart.
+[[runs]]
+agent = "codex"
+model = "chatgpt/gpt-6.2-sol"
+effort = "max"
+n_concurrent = 14
+start_gap = 20

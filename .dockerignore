@@ -1,0 +1,18 @@
+# What a `docker build` that is given this directory must not send to the builder: runs, pages, this machine's settings and
+# its list of nodes, the downloads of a dataset's build scripts and the list one of them proposes, the reference
+# structures, built programs, what Python caches. (A name without `**/` is one at the top of the checkout.)
+# The images are built with docker/build.sh (docker/README.md), which makes a context of its own and does not read this
+# file; it leaves out the same things, and docker/test_docker_files.py holds the two lists to each other.
+# docker/context/ is not named here: the files put there take the place of downloads of a build (docker/Dockerfile).
+.git/
+runs/
+replays/
+machine.json
+nodes.toml
+data/
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+datasets/*/references/
+datasets/*/exclude_proposed.txt
+dfbench/scoring/bin/

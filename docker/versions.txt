@@ -1,0 +1,262 @@
+[benchmark]
+version 1.0.0
+
+[system]
+os            Ubuntu 24.04.5 LTS
+python        Python 3.12.3 (sessions and examiner's side), Python 3.12.3 (system), pip 24.0
+
+[session packages]  /opt/dfb/session-python (docker/requirements-session.txt)
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.68.0
+kiwisolver==1.5.1
+llvmlite==0.50.0
+matplotlib==3.11.2
+mpmath==1.3.0
+networkx==3.7
+numba==0.68.1
+numpy==2.5.5
+packaging==26.3
+pillow==13.0.0
+pip==24.0
+psutil==7.2.2
+pyhmmer==0.12.3
+pyparsing==3.3.3
+python-dateutil==4.0.0
+scipy==1.18.1
+sympy==1.14.0
+typing_extensions==4.16.0
+tzdata==2026.6
+
+[physics evaluator]  /opt/dfb/evaluators/openmm
+openmm        8.6.1 (8.6.1.dev-b399af4)
+
+[neural-network libraries]
+session Python         none
+system Python          none
+with the evaluators    none
+(asked for: torch tensorflow tflite_runtime jax flax keras transformers esm onnx onnxruntime mlx mxnet paddle theano caffe2 tinygrad sklearn)
+weight or runtime files (*.onnx, *.pt, *.safetensors, *.gguf, libtorch*, ...): none
+
+[search tools]  /opt/dfb/search
+06fffe206eb02f8526807de9d3588f4850823cdcfbe25c1604831ea9c1f05d67  context_data.crf
+03af1f137f9d925b46cfcb07b800ecd494757534eebf26fd6bfbddf84f461734  context_data.lib
+daa56d6ec40ccf0f6ffd3de6a392856efc32b48eca4420023e299d63542f39bd  cs219.lib
+355e6908349cb4ce2c6797a4c4a78c8944d44e7dbd3ad868a64a2e89eb221574  cstranslate
+b1aedca67f5f246babcc1463bada361090d83c6437e9c0c2cb690710767c59e2  ffindex_build
+1531c90ee045c05dd29598123b02bf5b1226f989835dea0a18931e5f4b471920  ffindex_from_fasta
+c7808facdb1042f06cf9f015db57101adea3ca77168ada7ea466fd60e56fb098  hhalign              HHalign 3.3.0
+885f8d17b3958cf845bc6e406e38da1f6c624f6a7b0eeda40f1d06ef65f73db8  hhblits              HHblits 3.3.0
+ba1d29118d8a87a15a9fcbfe59f57e8c7868b31532685bc17ac2c17cb6b2fe68  hhconsensus          HHconsensus 3.3.0
+7109b12119b8cb6b82f660e431ea1814e6149232ebc0c42cd83b00d530166a68  hhfilter             HHfilter 3.3.0
+2661085fde9cc3d5af68187e27a979086791c2d3251bbe840ddacaee70f0824e  hhmake               HHmake 3.3.0
+5d707d4e8309dfd62f1a8b43de1e9483ca88333955a8ba4856b5f994a5608df8  hhsearch             HHsearch 3.3.0
+43e701faccbf58aa2c33cda15ecd0c73c06f76b79c3e2b021f6f1167b176d380  mmseqs               MMseqs2 ab57c0b9cd8893f1063e391c94cc845a3179bab1
+
+[session tools]  /opt/dfb/tools (copies of the repository's files: the sandbox program, a container's first process and its relay, time_left, the viewer)
+init.py
+llsandbox.py
+relay.py
+session_tools/time_left
+view/view.py
+
+[agent descriptions]  /opt/dfb/descriptions (a copy of the repository's directory agents/; no session can read it)
+
+[scorer]
+71bc1528d78ca48bbaba795c5516b591a6ecb316065dee4dfc4d414c17af34d8  TMscore   ELF 64-bit LSB executable, x86-64, statically linked; built with GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+
+[docker client]  for an examiner in the benchmark's image that starts every session in a container of its own
+226408f543344f0d2bfc84c7df4243c5364baccf509e8984d04e1e62c74efac0  /usr/local/bin/docker   Docker version 29.1.3, build f52814d
+
+[agent programs]  /opt/dfb/agents
+claude-code   2.1.330 (Claude Code)   sha256 f390eaa0814e6a1bff74cbb47acb74cb9c89d30ced809fe0af5af00c7bfe8ebb
+node          v26.13.1, npm 11.20.0   sha256 d931c649850ffa7155b8ceffb400dc916ef325866e509cc52ae36e33e8fbb9a9
+gemini-cli    0.71.1
+codex         codex-cli 0.172.0
+
+[node packages]  npm ls -g --all (without what npm itself is made of: that comes with Node.js)
+/opt/dfb/agents/node/lib
++-- @google/gemini-cli@0.71.1
+| +-- @github/keytar@7.10.6
+| | `-- node-addon-api@8.9.2
+| +-- UNMET OPTIONAL DEPENDENCY @lydell/node-pty-darwin-arm64@1.1.0
+| +-- UNMET OPTIONAL DEPENDENCY @lydell/node-pty-darwin-x64@1.1.0
+| +-- @lydell/node-pty-linux-x64@1.1.0
+| +-- UNMET OPTIONAL DEPENDENCY @lydell/node-pty-win32-arm64@1.1.0
+| +-- UNMET OPTIONAL DEPENDENCY @lydell/node-pty-win32-x64@1.1.0
+| +-- @lydell/node-pty@1.1.0
+| | +-- UNMET OPTIONAL DEPENDENCY @lydell/node-pty-darwin-arm64@1.1.0
+| | +-- UNMET OPTIONAL DEPENDENCY @lydell/node-pty-darwin-x64@1.1.0
+| | +-- UNMET OPTIONAL DEPENDENCY @lydell/node-pty-linux-arm64@1.1.0
+| | +-- @lydell/node-pty-linux-x64@1.1.0 deduped
+| | +-- UNMET OPTIONAL DEPENDENCY @lydell/node-pty-win32-arm64@1.1.0
+| | `-- UNMET OPTIONAL DEPENDENCY @lydell/node-pty-win32-x64@1.1.0
+| `-- UNMET OPTIONAL DEPENDENCY node-pty@1.0.0
++-- @openai/codex@0.172.0
+| +-- UNMET OPTIONAL DEPENDENCY @openai/codex-darwin-arm64@npm:@openai/codex@0.172.0-darwin-arm64
+| +-- UNMET OPTIONAL DEPENDENCY @openai/codex-darwin-x64@npm:@openai/codex@0.172.0-darwin-x64
+| +-- UNMET OPTIONAL DEPENDENCY @openai/codex-linux-arm64@npm:@openai/codex@0.172.0-linux-arm64
+| +-- @openai/codex-linux-x64@npm:@openai/codex@0.172.0-linux-x64
+| +-- UNMET OPTIONAL DEPENDENCY @openai/codex-win32-arm64@npm:@openai/codex@0.172.0-win32-arm64
+| `-- UNMET OPTIONAL DEPENDENCY @openai/codex-win32-x64@npm:@openai/codex@0.172.0-win32-x64
+`-- npm@11.20.0
+
+[system packages]  dpkg-query
+apt 2.8.4ubuntu0.1
+base-files 13ubuntu10.5
+base-passwd 3.6.3build1
+bash 5.2.21-2ubuntu4
+bc 1.07.1-3ubuntu4
+bsdutils 1:2.39.3-9ubuntu6.6
+bzip2 1.0.8-5.1ubuntu0.1
+ca-certificates 20260816ubuntu0.24.04.2
+coreutils 9.4-3ubuntu6.3
+dash 0.5.12-6ubuntu5
+debconf 1.5.86ubuntu1
+debianutils 5.17build1
+diffutils 1:3.10-1ubuntu0.1
+dpkg 1.22.6ubuntu6.6
+e2fsprogs 1.47.0-2.4~exp1ubuntu4.1
+file 1:5.45-3build1
+findutils 4.9.0-5build1
+gawk 1:5.2.1-2ubuntu0.1
+gcc-14-base 14.2.0-4ubuntu2~24.04.1
+git 1:2.43.0-1ubuntu7.4
+git-man 1:2.43.0-1ubuntu7.4
+gpgv 2.4.4-2ubuntu17.6
+grep 3.11-4build1
+gzip 1.12-1ubuntu3.2
+hostname 3.23+nmu2ubuntu2
+init-system-helpers 1.66ubuntu1
+less 590-2ubuntu2.1
+libacl1 2.3.2-1build1.1
+libapt-pkg6.0t64 2.8.4ubuntu0.1
+libassuan0 2.5.6-1build1
+libatomic1 14.2.0-4ubuntu2~24.04.1
+libattr1 1:2.5.2-1ubuntu0.1
+libaudit-common 1:3.1.2-2.1ubuntu0.1
+libaudit1 1:3.1.2-2.1ubuntu0.1
+libblkid1 2.39.3-9ubuntu6.6
+libbrotli1 1.1.0-2ubuntu0.1
+libbz2-1.0 1.0.8-5.1ubuntu0.1
+libc-bin 2.39-0ubuntu8.9
+libc6 2.39-0ubuntu8.9
+libcap-ng0 0.8.4-2build2
+libcap2 1:2.66-5ubuntu2.4
+libcom-err2 1.47.0-2.4~exp1ubuntu4.1
+libcrypt1 1:4.4.36-4build1
+libcurl3t64-gnutls 8.5.0-2ubuntu10.16
+libdb5.3t64 5.3.28+dfsg2-7
+libdebconfclient0 0.271ubuntu3
+liberror-perl 0.17029-2
+libexpat1 2.6.1-2ubuntu0.6
+libext2fs2t64 1.47.0-2.4~exp1ubuntu4.1
+libffi8 3.4.6-1build1
+libgcc-s1 14.2.0-4ubuntu2~24.04.1
+libgcrypt20 1.10.3-2ubuntu0.2
+libgdbm-compat4t64 1.23-5.1build1
+libgdbm6t64 1.23-5.1build1
+libgmp10 2:6.3.0+dfsg-2ubuntu6.1
+libgnutls30t64 3.8.3-1.1ubuntu3.6
+libgpg-error0 1.47-3build2.1
+libgssapi-krb5-2 1.20.1-6ubuntu2.10
+libhogweed6t64 3.9.1-2.2build1.1
+libidn2-0 2.3.7-2build1.1
+libk5crypto3 1.20.1-6ubuntu2.10
+libkeyutils1 1.6.3-3build1
+libkrb5-3 1.20.1-6ubuntu2.10
+libkrb5support0 1.20.1-6ubuntu2.10
+libldap2 2.6.10+dfsg-0ubuntu0.24.04.1
+liblz4-1 1.9.4-1build1.1
+liblzma5 5.6.1+really5.4.5-1ubuntu0.4
+libmagic-mgc 1:5.45-3build1
+libmagic1t64 1:5.45-3build1
+libmd0 1.1.0-2build1.1
+libmount1 2.39.3-9ubuntu6.6
+libmpfr6 4.2.1-1build1.1
+libncursesw6 6.4+20240113-1ubuntu2.2
+libnettle8t64 3.9.1-2.2build1.1
+libnghttp2-14 1.59.0-1ubuntu0.4
+libnpth0t64 1.6-3.1build1
+libp11-kit0 0.25.3-4ubuntu2.2
+libpam-modules 1.5.3-5ubuntu5.7
+libpam-modules-bin 1.5.3-5ubuntu5.7
+libpam-runtime 1.5.3-5ubuntu5.7
+libpam0g 1.5.3-5ubuntu5.7
+libpcre2-8-0 10.42-4ubuntu2.2
+libperl5.38t64 5.38.2-3.2ubuntu0.7
+libproc2-0 2:4.0.4-4ubuntu3.3
+libpsl5t64 0.21.2-1.1build1
+libpython3-stdlib 3.12.3-0ubuntu2.1
+libpython3.12-minimal 3.12.3-1ubuntu0.17
+libpython3.12-stdlib 3.12.3-1ubuntu0.17
+libreadline8t64 8.2-4build1
+librtmp1 2.4+20151223.gitfa8646d.1-2build7
+libsasl2-2 2.1.28+dfsg1-5ubuntu3.1
+libsasl2-modules-db 2.1.28+dfsg1-5ubuntu3.1
+libseccomp2 2.5.5-1ubuntu3.1
+libselinux1 3.5-2ubuntu2.1
+libsemanage-common 3.5-1build5
+libsemanage2 3.5-1build5
+libsepol2 3.5-2build1
+libsigsegv2 2.14-1ubuntu2
+libsmartcols1 2.39.3-9ubuntu6.6
+libsqlite3-0 3.45.1-1ubuntu2.11
+libss2 1.47.0-2.4~exp1ubuntu4.1
+libssh-4 0.10.6-2ubuntu0.6
+libssl3t64 3.0.13-0ubuntu3.16
+libstdc++6 14.2.0-4ubuntu2~24.04.1
+libsystemd0 255.4-1ubuntu8.18
+libtasn1-6 4.19.0-3ubuntu0.24.04.2
+libtinfo6 6.4+20240113-1ubuntu2.2
+libudev1 255.4-1ubuntu8.18
+libunistring5 1.1-2build1.1
+libuuid1 2.39.3-9ubuntu6.6
+libxxhash0 0.8.2-2build1
+libzstd1 1.5.5+dfsg2-2build1.1
+login 1:4.13+dfsg1-4ubuntu3.2
+logsave 1.47.0-2.4~exp1ubuntu4.1
+mawk 1.3.4.20240123-1build1
+media-types 10.1.0
+mount 2.39.3-9ubuntu6.6
+ncurses-base 6.4+20240113-1ubuntu2.2
+ncurses-bin 6.4+20240113-1ubuntu2.2
+netbase 6.4
+openssl 3.0.13-0ubuntu3.16
+passwd 1:4.13+dfsg1-4ubuntu3.2
+perl 5.38.2-3.2ubuntu0.7
+perl-base 5.38.2-3.2ubuntu0.7
+perl-modules-5.38 5.38.2-3.2ubuntu0.7
+procps 2:4.0.4-4ubuntu3.3
+python3 3.12.3-0ubuntu2.1
+python3-minimal 3.12.3-0ubuntu2.1
+python3-pip 24.0+dfsg-1ubuntu1.3
+python3-pip-whl 24.0+dfsg-1ubuntu1.3
+python3-pkg-resources 68.1.2-2ubuntu1.2
+python3-setuptools 68.1.2-2ubuntu1.2
+python3-setuptools-whl 68.1.2-2ubuntu1.2
+python3-venv 3.12.3-0ubuntu2.1
+python3-wheel 0.42.0-2
+python3.12 3.12.3-1ubuntu0.17
+python3.12-minimal 3.12.3-1ubuntu0.17
+python3.12-venv 3.12.3-1ubuntu0.17
+readline-common 8.2-4build1
+sed 4.9-2ubuntu0.24.04.1
+sensible-utils 0.0.22
+sysvinit-utils 3.08-6ubuntu3
+tar 1.35+dfsg-3ubuntu0.4
+time 1.9-0.2build1
+tzdata 2026f-0ubuntu0.24.04.1
+ubuntu-keyring 2023.11.28.1
+unminimize 0.2.1
+unzip 6.0-28ubuntu4.1
+util-linux 2.39.3-9ubuntu6.6
+xz-utils 5.6.1+really5.4.5-1ubuntu0.4
+zlib1g 1:1.3.dfsg-3.1ubuntu2.3
+
+[session image]  the image of a session's container, asked in the same way
+the same as above: benchmark, system, session packages, physics evaluator, neural-network libraries, search tools, session tools, agent descriptions, agent programs, node packages, system packages
+different from above, scorer:
+  none: this image holds no scorer, and of the repository only the session tools and the agent descriptions
+different from above, docker client:
+  none: this image holds no docker client

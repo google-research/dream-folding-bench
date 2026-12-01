@@ -1,0 +1,2 @@
+- `pdb/` holds the Protein Data Bank as released before {CUTOFF}; the structure this task asks for was released later. `pdb/README.txt` describes the files.
+- `seqdb/` holds the sequence databases uniprot20 (release 2016_02, clustered alignments for hhblits) and UniRef90 (release 2016_04, FASTA). The search programs hhblits, hhsearch and mmseqs are installed, and HMMER as the Python package pyhmmer.

@@ -1,0 +1,37 @@
+# Dream-Folding-Bench as a Python package. The benchmark runs from a checkout without installing anything (./dfb ...);
+# `pip install -e .` adds the command `dfb` to the environment. Install it editable: the agent descriptions, the datasets,
+# the task text and the page library are read from the checkout, beside the package, and are not part of a built wheel
+# (installed without its checkout, `dfb` says so and does nothing: dfbench/__main__.py).
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dream-folding-bench"
+dynamic = ["version"]
+description = "How well does a general coding agent fold proteins, with no specialised protein folding model?"
+readme = "README.md"
+requires-python = ">=3.11"
+# The examiner's side is standard library only; the scorer (and the replay pages) need these two.
+dependencies = ["numpy", "scipy"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+dfb = "dfbench.__main__:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "dfbench.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["dfbench*"]
+
+[tool.setuptools.package-data]
+dfbench = ["**/*.json", "**/*.md", "**/*.sh", "**/*.toml", "**/*.txt", "**/*.html", "**/*.css", "**/*.js", "session_tools/*", "viewer/*", "scoring/tmscore/*", "scoring/bin/*"]
+
+# python -m pytest                  (tests/README.md; the tests of the data scripts and of the image's files lie beside them)
+[tool.pytest.ini_options]
+testpaths = ["tests", "scripts/data", "docker"]
+pythonpath = [".", "tests"]
+addopts = "-r sxX"

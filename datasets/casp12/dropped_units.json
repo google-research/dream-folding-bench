@@ -1,0 +1,802 @@
+[
+ {
+  "unit": "T0859-D1",
+  "target": "T0859",
+  "target_length": 133,
+  "type": "All groups",
+  "ranges": [
+   [
+    4,
+    132
+   ]
+  ],
+  "domain_length": 129,
+  "classification": "FM",
+  "release_date": "2016-05-02",
+  "pdb": "5jzr",
+  "description": "AP205 5jzr",
+  "reason": "left out by decision (exclude.txt): doubtful, left out to be safe / coat protein of Acinetobacter phage AP205: a capsid protein of a virus of bacteria"
+ },
+ {
+  "unit": "T0860-D1",
+  "target": "T0860",
+  "target_length": 137,
+  "type": "Server only",
+  "ranges": [
+   [
+    1,
+    136
+   ]
+  ],
+  "domain_length": 136,
+  "classification": "TBM",
+  "release_date": "2016-05-02",
+  "pdb": "5fjl",
+  "description": "fibre head domain 5fjl",
+  "reason": "left out by decision (exclude.txt): viral surface protein / fibre head of raptor adenovirus 1: the receptor-binding knob of the virion's fibre"
+ },
+ {
+  "unit": "T0861-D1",
+  "target": "T0861",
+  "target_length": 323,
+  "type": "Server only",
+  "ranges": [
+   [
+    2,
+    313
+   ]
+  ],
+  "domain_length": 312,
+  "classification": "TBM",
+  "release_date": "2016-05-03",
+  "pdb": "5j5v",
+  "description": "CysK 5j5v",
+  "reason": "left out by decision (exclude.txt): doubtful, left out to be safe / cysteine synthase CysK, crystallised in complex with the CdiA-CT toxin of T0862; a metabolic enzyme"
+ },
+ {
+  "unit": "T0862-D1",
+  "target": "T0862",
+  "target_length": 239,
+  "type": "All groups",
+  "ranges": [
+   [
+    139,
+    239
+   ]
+  ],
+  "domain_length": 101,
+  "classification": "FM",
+  "release_date": "2016-05-03",
+  "pdb": "5j5v",
+  "description": "EC536toxin 5j5v",
+  "reason": "left out by decision (exclude.txt): toxin / CdiA-CT toxin (tRNA nuclease) of uropathogenic E. coli 536; named 'EC536toxin' by the organisers"
+ },
+ {
+  "unit": "T0867-D1",
+  "target": "T0867",
+  "target_length": 104,
+  "type": "Server only",
+  "ranges": [
+   [
+    1,
+    104
+   ]
+  ],
+  "domain_length": 104,
+  "classification": "TBM",
+  "release_date": "2016-05-06",
+  "pdb": null,
+  "description": "LAdV2 fibre 1 head domain",
+  "reason": "no public experimental coordinates: not in the organisers' target archive, no PDB entry named by the assessors, none found by sequence search"
+ },
+ {
+  "unit": "T0868-D1",
+  "target": "T0868",
+  "target_length": 161,
+  "type": "All groups",
+  "ranges": [
+   [
+    46,
+    161
+   ]
+  ],
+  "domain_length": 116,
+  "classification": "FM/TBM",
+  "release_date": "2016-05-09",
+  "pdb": "5j4a",
+  "description": "CdiA-CT/CdiI-SU1 5j4a",
+  "reason": "left out by decision (exclude.txt): toxin / CdiA-CT toxin (tRNA nuclease) of Burkholderia pseudomallei"
+ },
+ {
+  "unit": "T0869-D1",
+  "target": "T0869",
+  "target_length": 120,
+  "type": "All groups",
+  "ranges": [
+   [
+    3,
+    106
+   ]
+  ],
+  "domain_length": 104,
+  "classification": "FM",
+  "release_date": "2016-05-09",
+  "pdb": "5j4a",
+  "description": "CdiA-CT/CdiI-SU2 5j4a",
+  "reason": "left out by decision (exclude.txt): doubtful, left out to be safe / CdiI immunity protein (antitoxin) of the complex of T0868; Burkholderia pseudomallei"
+ },
+ {
+  "unit": "T0870-D1",
+  "target": "T0870",
+  "target_length": 138,
+  "type": "All groups",
+  "ranges": [
+   [
+    2,
+    124
+   ]
+  ],
+  "domain_length": 123,
+  "classification": "FM",
+  "release_date": "2016-05-10",
+  "pdb": "5j5v",
+  "description": "ImuProt 5j5v",
+  "reason": "left out by decision (exclude.txt): doubtful, left out to be safe / CdiI immunity protein (antitoxin) of the complex of T0862"
+ },
+ {
+  "unit": "T0874-D1",
+  "target": "T0874",
+  "target_length": 129,
+  "type": "All groups",
+  "ranges": [
+   [
+    12,
+    64
+   ],
+   [
+    70,
+    103
+   ],
+   [
+    106,
+    129
+   ]
+  ],
+  "domain_length": 111,
+  "classification": "FM/TBM",
+  "release_date": "2016-05-12",
+  "pdb": null,
+  "description": "HPeV1 2A",
+  "reason": "left out by decision (exclude.txt): doubtful, left out to be safe / 2A protein of human parechovirus 1: a non-structural protein of the polyprotein, not on the virion"
+ },
+ {
+  "unit": "T0875-D1",
+  "target": "T0875",
+  "target_length": 122,
+  "type": "All groups",
+  "ranges": [
+   [
+    1,
+    68
+   ],
+   [
+    75,
+    122
+   ]
+  ],
+  "domain_length": 116,
+  "classification": "FM/TBM",
+  "release_date": "2016-05-12",
+  "pdb": null,
+  "description": "LV4 2A2",
+  "reason": "left out by decision (exclude.txt): doubtful, left out to be safe / 2A2 protein of Ljungan virus 4: non-structural"
+ },
+ {
+  "unit": "T0876-D1",
+  "target": "T0876",
+  "target_length": 136,
+  "type": "All groups",
+  "ranges": [
+   [
+    5,
+    124
+   ]
+  ],
+  "domain_length": 120,
+  "classification": "FM/TBM",
+  "release_date": "2016-05-13",
+  "pdb": null,
+  "description": "AiV2A",
+  "reason": "left out by decision (exclude.txt): doubtful, left out to be safe / 2A protein of Aichi virus A: non-structural"
+ },
+ {
+  "unit": "T0877-D1",
+  "target": "T0877",
+  "target_length": 142,
+  "type": "Server only",
+  "ranges": [
+   [
+    1,
+    142
+   ]
+  ],
+  "domain_length": 142,
+  "classification": "TBM",
+  "release_date": "2016-05-13",
+  "pdb": "5nsj",
+  "description": "GP1 5nsj",
+  "reason": "left out by decision (exclude.txt): viral surface protein / GP1 receptor-binding domain of the glycoprotein of Whitewater Arroyo mammarenavirus (the arenaviral spike)"
+ },
+ {
+  "unit": "T0880-D1",
+  "target": "T0880",
+  "target_length": 193,
+  "type": "All groups",
+  "ranges": [
+   [
+    1,
+    36
+   ]
+  ],
+  "domain_length": 36,
+  "classification": "FM",
+  "release_date": "2016-05-17",
+  "pdb": null,
+  "description": "C-terminal domain of MAdV2 fibre",
+  "reason": "left out by decision (exclude.txt): viral surface protein / distal (head) domain of the fibre of mouse adenovirus 2"
+ },
+ {
+  "unit": "T0880-D2",
+  "target": "T0880",
+  "target_length": 193,
+  "type": "All groups",
+  "ranges": [
+   [
+    37,
+    193
+   ]
+  ],
+  "domain_length": 157,
+  "classification": "FM",
+  "release_date": "2016-05-17",
+  "pdb": null,
+  "description": "C-terminal domain of MAdV2 fibre",
+  "reason": "left out by decision (exclude.txt): viral surface protein / distal (head) domain of the fibre of mouse adenovirus 2"
+ },
+ {
+  "unit": "T0881-D1",
+  "target": "T0881",
+  "target_length": 202,
+  "type": "Server only",
+  "ranges": [
+   [
+    1,
+    202
+   ]
+  ],
+  "domain_length": 202,
+  "classification": "TBM",
+  "release_date": "2016-05-17",
+  "pdb": null,
+  "description": "GAdV4 fibre 2 head domain",
+  "reason": "no public experimental coordinates: not in the organisers' target archive, no PDB entry named by the assessors, none found by sequence search"
+ },
+ {
+  "unit": "T0884-D1",
+  "target": "T0884",
+  "target_length": 75,
+  "type": "Server only",
+  "ranges": [
+   [
+    2,
+    72
+   ]
+  ],
+  "domain_length": 71,
+  "classification": "FM/TBM",
+  "release_date": "2016-05-19",
+  "pdb": "5t87",
+  "description": "CPX19-CdiAtox 5t87",
+  "reason": "left out by decision (exclude.txt): toxin / CdiA toxin of Cupriavidus taiwanensis; named 'CdiAtox' by the organisers"
+ },
+ {
+  "unit": "T0885-D1",
+  "target": "T0885",
+  "target_length": 116,
+  "type": "Server only",
+  "ranges": [
+   [
+    2,
+    115
+   ]
+  ],
+  "domain_length": 114,
+  "classification": "TBM",
+  "release_date": "2016-05-19",
+  "pdb": "5t87",
+  "description": "CPX19-CdiI2 5t87",
+  "reason": "left out by decision (exclude.txt): doubtful, left out to be safe / CdiI immunity protein (antitoxin) of the complex of T0884"
+ },
+ {
+  "unit": "T0888-D1",
+  "target": "T0888",
+  "target_length": 121,
+  "type": "All groups",
+  "ranges": [
+   [
+    1,
+    121
+   ]
+  ],
+  "domain_length": 121,
+  "classification": "FM",
+  "release_date": "2016-05-23",
+  "pdb": null,
+  "description": "LAdV2 fibre 2 head domain",
+  "reason": "no public experimental coordinates: not in the organisers' target archive, no PDB entry named by the assessors, none found by sequence search"
+ },
+ {
+  "unit": "T0890-D1",
+  "target": "T0890",
+  "target_length": 191,
+  "type": "All groups",
+  "ranges": [
+   [
+    1,
+    82
+   ]
+  ],
+  "domain_length": 82,
+  "classification": "FM/TBM",
+  "release_date": "2016-05-24",
+  "pdb": null,
+  "description": "AAEL003864",
+  "reason": "no public experimental coordinates: not in the organisers' target archive, no PDB entry named by the assessors, none found by sequence search"
+ },
+ {
+  "unit": "T0890-D2",
+  "target": "T0890",
+  "target_length": 191,
+  "type": "All groups",
+  "ranges": [
+   [
+    83,
+    188
+   ]
+  ],
+  "domain_length": 106,
+  "classification": "FM",
+  "release_date": "2016-05-24",
+  "pdb": null,
+  "description": "AAEL003864",
+  "reason": "no public experimental coordinates: not in the organisers' target archive, no PDB entry named by the assessors, none found by sequence search"
+ },
+ {
+  "unit": "T0894-D1",
+  "target": "T0894",
+  "target_length": 324,
+  "type": "All groups",
+  "ranges": [
+   [
+    182,
+    270
+   ]
+  ],
+  "domain_length": 89,
+  "classification": "FM",
+  "release_date": "2016-05-26",
+  "pdb": "5hkq",
+  "description": "CDI204-E1 5hkq",
+  "reason": "left out by decision (exclude.txt): toxin / CdiA (contact-dependent inhibitor A) toxin of E. coli STEC_O31"
+ },
+ {
+  "unit": "T0894-D2",
+  "target": "T0894",
+  "target_length": 324,
+  "type": "All groups",
+  "ranges": [
+   [
+    271,
+    324
+   ]
+  ],
+  "domain_length": 54,
+  "classification": "FM/TBM",
+  "release_date": "2016-05-26",
+  "pdb": "5hkq",
+  "description": "CDI204-E1 5hkq",
+  "reason": "left out by decision (exclude.txt): toxin / CdiA (contact-dependent inhibitor A) toxin of E. coli STEC_O31"
+ },
+ {
+  "unit": "T0895-D1",
+  "target": "T0895",
+  "target_length": 129,
+  "type": "All groups",
+  "ranges": [
+   [
+    1,
+    120
+   ]
+  ],
+  "domain_length": 120,
+  "classification": "TBM",
+  "release_date": "2016-05-26",
+  "pdb": "5hkq",
+  "description": "CDI204-E2 5hkq",
+  "reason": "left out by decision (exclude.txt): doubtful, left out to be safe / CdiI immunity protein (antitoxin) of the complex of T0894"
+ },
+ {
+  "unit": "T0899-D1",
+  "target": "T0899",
+  "target_length": 423,
+  "type": "All groups",
+  "ranges": [
+   [
+    67,
+    122
+   ],
+   [
+    130,
+    168
+   ],
+   [
+    179,
+    342
+   ]
+  ],
+  "domain_length": 259,
+  "classification": "FM",
+  "release_date": "2016-05-31",
+  "pdb": null,
+  "description": "Bd0412",
+  "reason": "no public experimental coordinates: not in the organisers' target archive, no PDB entry named by the assessors, none found by sequence search"
+ },
+ {
+  "unit": "T0899-D2",
+  "target": "T0899",
+  "target_length": 423,
+  "type": "All groups",
+  "ranges": [
+   [
+    56,
+    66
+   ],
+   [
+    343,
+    419
+   ]
+  ],
+  "domain_length": 88,
+  "classification": "FM",
+  "release_date": "2016-05-31",
+  "pdb": null,
+  "description": "Bd0412",
+  "reason": "no public experimental coordinates: not in the organisers' target archive, no PDB entry named by the assessors, none found by sequence search"
+ },
+ {
+  "unit": "T0901-D1",
+  "target": "T0901",
+  "target_length": 328,
+  "type": "All groups",
+  "ranges": [
+   [
+    42,
+    264
+   ]
+  ],
+  "domain_length": 223,
+  "classification": "FM/TBM",
+  "release_date": "2016-06-01",
+  "pdb": null,
+  "description": "Bd3099",
+  "reason": "no public experimental coordinates: not in the organisers' target archive, no PDB entry named by the assessors, none found by sequence search"
+ },
+ {
+  "unit": "T0901-D2",
+  "target": "T0901",
+  "target_length": 328,
+  "type": "All groups",
+  "ranges": [
+   [
+    34,
+    41
+   ],
+   [
+    265,
+    326
+   ]
+  ],
+  "domain_length": 70,
+  "classification": "FM",
+  "release_date": "2016-06-01",
+  "pdb": null,
+  "description": "Bd3099",
+  "reason": "no public experimental coordinates: not in the organisers' target archive, no PDB entry named by the assessors, none found by sequence search"
+ },
+ {
+  "unit": "T0902-D1",
+  "target": "T0902",
+  "target_length": 315,
+  "type": "Server only",
+  "ranges": [
+   [
+    26,
+    49
+   ],
+   [
+    72,
+    188
+   ],
+   [
+    214,
+    303
+   ]
+  ],
+  "domain_length": 231,
+  "classification": "TBM",
+  "release_date": "2016-06-01",
+  "pdb": "3jb5",
+  "description": "Capsid 3jb5",
+  "reason": "left out by decision (exclude.txt): doubtful, left out to be safe / major capsid protein of Propionibacterium phage PA6: a capsid protein of a virus of bacteria"
+ },
+ {
+  "unit": "T0905-D1",
+  "target": "T0905",
+  "target_length": 353,
+  "type": "All groups",
+  "ranges": [
+   [
+    48,
+    289
+   ]
+  ],
+  "domain_length": 242,
+  "classification": "FM",
+  "release_date": "2016-06-03",
+  "pdb": null,
+  "description": "Bd1483",
+  "reason": "no public experimental coordinates: not in the organisers' target archive, no PDB entry named by the assessors, none found by sequence search"
+ },
+ {
+  "unit": "T0905-D2",
+  "target": "T0905",
+  "target_length": 353,
+  "type": "All groups",
+  "ranges": [
+   [
+    42,
+    47
+   ],
+   [
+    290,
+    349
+   ]
+  ],
+  "domain_length": 66,
+  "classification": "FM",
+  "release_date": "2016-06-03",
+  "pdb": null,
+  "description": "Bd1483",
+  "reason": "no public experimental coordinates: not in the organisers' target archive, no PDB entry named by the assessors, none found by sequence search"
+ },
+ {
+  "unit": "T0906-D1",
+  "target": "T0906",
+  "target_length": 363,
+  "type": "Server only",
+  "ranges": [
+   [
+    2,
+    34
+   ],
+   [
+    39,
+    224
+   ],
+   [
+    234,
+    264
+   ],
+   [
+    268,
+    284
+   ],
+   [
+    288,
+    353
+   ]
+  ],
+  "domain_length": 333,
+  "classification": "TBM",
+  "release_date": "2016-06-03",
+  "pdb": null,
+  "description": "Fructose biphosphatase",
+  "reason": "no public experimental coordinates: not in the organisers' target archive, no PDB entry named by the assessors, none found by sequence search"
+ },
+ {
+  "unit": "T0907-D1",
+  "target": "T0907",
+  "target_length": 315,
+  "type": "All groups",
+  "ranges": [
+   [
+    24,
+    115
+   ]
+  ],
+  "domain_length": 92,
+  "classification": "FM/TBM",
+  "release_date": "2016-06-06",
+  "pdb": null,
+  "description": "PorM_NB-SU1",
+  "reason": "PDB entry found by sequence search did not reproduce the organisers' scores (check_scorer.py)"
+ },
+ {
+  "unit": "T0907-D2",
+  "target": "T0907",
+  "target_length": 315,
+  "type": "All groups",
+  "ranges": [
+   [
+    116,
+    198
+   ]
+  ],
+  "domain_length": 83,
+  "classification": "FM/TBM",
+  "release_date": "2016-06-06",
+  "pdb": null,
+  "description": "PorM_NB-SU1",
+  "reason": "PDB entry found by sequence search did not reproduce the organisers' scores (check_scorer.py)"
+ },
+ {
+  "unit": "T0909-D1",
+  "target": "T0909",
+  "target_length": 340,
+  "type": "All groups",
+  "ranges": [
+   [
+    1,
+    125
+   ],
+   [
+    133,
+    340
+   ]
+  ],
+  "domain_length": 333,
+  "classification": "FM/TBM",
+  "release_date": "2016-06-07",
+  "pdb": "5g5n",
+  "description": "LH3 5g5n",
+  "reason": "no chain of the PDB entry the assessors name (5g5n) reproduces the organisers' scores (check_scorer.py)"
+ },
+ {
+  "unit": "T0914-D1",
+  "target": "T0914",
+  "target_length": 337,
+  "type": "All groups",
+  "ranges": [
+   [
+    3,
+    78
+   ],
+   [
+    93,
+    174
+   ]
+  ],
+  "domain_length": 158,
+  "classification": "FM",
+  "release_date": "2016-06-13",
+  "pdb": null,
+  "description": "CPX209",
+  "reason": "left out by decision (exclude.txt): toxin / contact-dependent toxin CdiA of E. coli 3006"
+ },
+ {
+  "unit": "T0914-D2",
+  "target": "T0914",
+  "target_length": 337,
+  "type": "All groups",
+  "ranges": [
+   [
+    175,
+    336
+   ]
+  ],
+  "domain_length": 162,
+  "classification": "FM",
+  "release_date": "2016-06-13",
+  "pdb": null,
+  "description": "CPX209",
+  "reason": "left out by decision (exclude.txt): toxin / contact-dependent toxin CdiA of E. coli 3006"
+ },
+ {
+  "unit": "T0915-D1",
+  "target": "T0915",
+  "target_length": 161,
+  "type": "All groups",
+  "ranges": [
+   [
+    6,
+    159
+   ]
+  ],
+  "domain_length": 154,
+  "classification": "FM",
+  "release_date": "2016-06-13",
+  "pdb": null,
+  "description": "CPX209-SU2",
+  "reason": "left out by decision (exclude.txt): doubtful, left out to be safe / CdiI immunity protein (antitoxin) of the complex of T0914"
+ },
+ {
+  "unit": "T0923-D1",
+  "target": "T0923",
+  "target_length": 409,
+  "type": "All groups",
+  "ranges": [
+   [
+    44,
+    91
+   ],
+   [
+    95,
+    136
+   ],
+   [
+    158,
+    263
+   ],
+   [
+    320,
+    409
+   ]
+  ],
+  "domain_length": 286,
+  "classification": "FM",
+  "release_date": "2016-06-21",
+  "pdb": null,
+  "description": "CttA3",
+  "reason": "no public experimental coordinates: not in the organisers' target archive, no PDB entry named by the assessors, none found by sequence search"
+ },
+ {
+  "unit": "T0946-D1",
+  "target": "T0946",
+  "target_length": 292,
+  "type": "All groups",
+  "ranges": [
+   [
+    50,
+    129
+   ]
+  ],
+  "domain_length": 80,
+  "classification": "FM",
+  "release_date": "2016-07-08",
+  "pdb": null,
+  "description": "C-terminal part of Gp20",
+  "reason": "left out by decision (exclude.txt): doubtful, left out to be safe / tailspike gp20 of Salmonella phage epsilon15: a surface protein of a virus of bacteria"
+ },
+ {
+  "unit": "T0946-D2",
+  "target": "T0946",
+  "target_length": 292,
+  "type": "All groups",
+  "ranges": [
+   [
+    1,
+    49
+   ],
+   [
+    130,
+    292
+   ]
+  ],
+  "domain_length": 212,
+  "classification": "TBM",
+  "release_date": "2016-07-08",
+  "pdb": null,
+  "description": "C-terminal part of Gp20",
+  "reason": "left out by decision (exclude.txt): doubtful, left out to be safe / tailspike gp20 of Salmonella phage epsilon15: a surface protein of a virus of bacteria"
+ }
+]

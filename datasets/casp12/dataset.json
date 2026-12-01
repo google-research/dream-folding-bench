@@ -1,0 +1,20 @@
+{
+ "name": "casp12",
+ "run_word": "set12",
+ "title": "CASP12 (2016)",
+ "about": "41 targets (56 evaluation units) of the regular tertiary-structure category of CASP12, the last assessment before AlphaFold, official setting; with the structure and sequence data of 2016, next to the organisers' published scores of the methods of that time (casp12_public.json).",
+ "settings": ["open-book", "closed-book", "sequence-only"],
+ "pdb_views": "PDB_VIEWS",
+ "seqdb": [
+  {"name": "uniprot20_2016_02", "key": "SEQDB_UNIPROT20", "about": "uniprot20 release 2016_02, clustered alignments for hhblits"},
+  {"name": "uniref90_2016_04", "key": "SEQDB_UNIREF90_2016", "about": "UniRef90 of UniProt release 2016_04, FASTA"}
+ ],
+ "classes": {"field": "difficulty", "order": ["TBM", "FM/TBM", "FM"], "about": "the organisers' class of each evaluation unit"},
+ "baselines": "casp12_public.json",
+ "baselines_shown": [
+  {"best": 5, "kind": "server", "about": "the best servers of CASP12 among those with a first model for every unit"},
+  {"best": 5, "kind": "human", "units": {"track": "all groups"}, "about": "the best human groups of CASP12 among those with a first model for every unit of the targets that were open to all groups"}
+ ],
+ "groupings": "groups.json",
+ "references": "the organisers' domain-trimmed target files and, where the archive has none, the released PDB entry trimmed to the official ranges; build/fetch_raw.sh lists the steps (README.md)"
+}

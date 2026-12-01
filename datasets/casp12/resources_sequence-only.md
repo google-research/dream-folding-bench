@@ -1,0 +1,2 @@
+- No structure database is available: there is no Protein Data Bank in this session, and `pdb/` is empty.
+- `seqdb/` holds the sequence databases uniprot20 (release 2016_02, clustered alignments for hhblits) and UniRef90 (release 2016_04, FASTA). The search programs hhblits, hhsearch and mmseqs are installed, and HMMER as the Python package pyhmmer.
