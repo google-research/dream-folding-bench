@@ -80,7 +80,7 @@ structures also need `curl`, `tar` and the Python package numpy (where the machi
 it: `datasets/casp16/README.md`).
 
 ```
-git clone https://github.com/google-research/dream-fold-bench && cd dream-fold-bench
+git clone https://github.com/google-research/dream-folding-bench && cd dream-folding-bench
 docker/build.sh                                                     # the images: the sessions' environment, the agent programs, the scorer
 datasets/casp16/build/fetch_raw.sh ~/casp_raw/16                    # the reference structures are not in the repository: two commands get
 python3 datasets/casp16/build/build_refs.py --raw ~/casp_raw/16     # them from the public CASP archive (datasets/casp16/README.md)
@@ -299,8 +299,9 @@ measured together: the same model in another program is another entry.
 ```bibtex
 @misc{dreamfoldingbench2026,
   title        = {Dream-Folding-Bench: Can Coding Agents Fold Proteins on Their Own?},
+  author       = {Zheng, Tong and Chen, Yanshuo and Wu, Xidong and Zhang, Zheng and Wei, Ruoqiao and Guo, Meiqi and Bao, Huiwen and Liu, Rui and Liu, Yisi and Su, Hance and Yu, Kelin and Wei, Tianxin and Qu, Guannan and Cheng, Xinwu and Huang, Heng},
   year         = {2026},
-  howpublished = {\url{https://github.com/google-research/dream-fold-bench}},
+  howpublished = {\url{https://github.com/google-research/dream-folding-bench}},
   note         = {GitHub repository}
 }
 ```
